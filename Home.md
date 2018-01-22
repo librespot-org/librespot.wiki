@@ -13,24 +13,6 @@ Note: librespot only works with Spotify Premium
 # THIS FORK
 As the origin is no longer maintained I wanted to have a place for a version of librespot with other peoples forks and features merged.
 
-
-## Audio Backends
-*librespot* supports various audio backends. Multiple backends can be enabled at compile time by enabling the
-corresponding cargo feature. By default, only PortAudio is enabled.
-
-A specific backend can selected at runtime using the `--backend` switch.
-
-```shell
-cargo build --features portaudio-backend
-target/release/librespot [...] --backend portaudio
-```
-
-The following backends are currently available :
-- ALSA
-- PortAudio
-- PulseAudio
-
-
 ## Disclaimer
 Using this code to connect to Spotify's API is probably forbidden by them.
 Use at your own risk.
