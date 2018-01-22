@@ -4,7 +4,10 @@
 - [**Compiling**](Compiling)
 - [**Usage**](Usage)
   - [**Options**](Options)
-- [**Development**](Development)
+
+**Development**
+- [**Environment**](Development)
+- [**Cross compiling**](Cross-compiling)
 
 **Further Topics**
 - [**Credits**](Credits)
