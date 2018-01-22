@@ -14,39 +14,6 @@ Note: librespot only works with Spotify Premium
 As the origin is no longer maintained I wanted to have a place for a version of librespot with other peoples forks and features merged.
 
 
-
-
-## Building
-Rust 1.17.0 or later is required to build librespot.
-
-**If you are building librespot on macOS, the homebrew provided rust may fail due to the way in which homebrew installs rust. In this case, uninstall the homebrew version of rust and use [rustup](https://www.rustup.rs/), and librespot should then build.**
-
-It also requires a C, with portaudio.
-
-On debian / ubuntu, the following command will install these dependencies :
-```shell
-sudo apt-get install build-essential portaudio19-dev
-```
-
-On Fedora systems, the following command will install these dependencies :
-```shell
-sudo dnf install portaudio-devel make gcc
-```
-
-On macOS, using homebrew :
-```shell
-brew install portaudio
-```
-
-Once you've cloned this repository you can build *librespot* using `cargo`.
-```shell
-cargo build --release
-```
-
-
-
-
-
 ## Audio Backends
 *librespot* supports various audio backends. Multiple backends can be enabled at compile time by enabling the
 corresponding cargo feature. By default, only PortAudio is enabled.
