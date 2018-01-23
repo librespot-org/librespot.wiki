@@ -1,6 +1,6 @@
 ## Warning! Experimental
 
-Running librespot in the background can be done rather easily if using linux using [Supervisor](http://supervisord.org/).
+Running librespot in the background and on boot can be done rather easily if using linux using [Supervisor](http://supervisord.org/).
 
 You may need to edit these slightly for other distributions.
 
