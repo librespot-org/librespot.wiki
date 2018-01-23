@@ -29,5 +29,14 @@ sudo supervisorctl update
 ```
 
 If you are having problems have a look at the log file.
+To restart after changing config:
+```
+sudo supervisorctl reread
+sudo supervisorctl restart librespot
+```
+and to check the status:
+```
+sudo supervisorctl status
+```
 
 For a full list of supervisor options see [here](http://supervisord.org/configuration.html#program-x-section-settings).
