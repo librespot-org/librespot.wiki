@@ -1,4 +1,4 @@
-## Warning! still testing
+## Warning! Experimental
 
 Running librespot in the background can be done rather easily if using linux using [Supervisor](http://supervisord.org/).
 
@@ -27,5 +27,7 @@ Finally run the following to restart supervisor.
 ```
 sudo supervisorctl update
 ```
+
+If you are having problems have a look at the log file.
 
 For a full list of supervisor options see [here](http://supervisord.org/configuration.html#program-x-section-settings).
