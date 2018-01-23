@@ -1,0 +1,31 @@
+## Warning! still testing
+
+Running librespot in the background can be done rather easily if using linux using [Supervisor](http://supervisord.org/).
+
+You may need to edit these slightly for other distributions.
+
+For Ubuntu/Debian:
+
+Install supervisor using apt.
+```
+sudo apt update
+sudo apt install supervisor
+```
+
+Create the supervisor configuration file.
+```
+sudo nano /etc/supervisor/conf.d/librespot.conf
+```
+In there paste the following (edit the options as required):
+```
+[program:librespot]
+command = /path/to/librespot --name "Speaker"
+redirect_stderr = true
+stdout_logfile = /var/log/librespot.log
+```
+Finally run the following to restart supervisor.
+```
+sudo supervisorctl update
+```
+
+For a full list of supervisor options see [here](http://supervisord.org/configuration.html#program-x-section-settings).
