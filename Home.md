@@ -1,6 +1,6 @@
 Welcome to the librespot wiki!
 
-[![Build Status](https://travis-ci.org/ComlOnline/librespot.svg?branch=master)](https://travis-ci.org/ComlOnline/librespot)
+[![Build Status](https://travis-ci.org/librespot-org/librespot.svg?branch=master)](https://travis-ci.org/librespot-org/librespot)
 
 # librespot
 *librespot* is an open source client library for Spotify. It enables
