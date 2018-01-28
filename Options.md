@@ -17,4 +17,4 @@
 | Option   |       | initial-volume      | Initial volume in %, once connected [0-100]     | VOLUME      |
 
 Taken from here:
-https://github.com/ComlOnline/librespot/blob/master/src/main.rs#L88
+https://github.com/librespot-org/librespot/blob/master/src/main.rs#L88
