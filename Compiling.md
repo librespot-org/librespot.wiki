@@ -1,7 +1,10 @@
+## Rust
 Rust 1.18.0 or later is required to build librespot.  
 Please install rust using [rustup](https://www.rustup.rs/)
 
 **If you are building librespot on macOS, the homebrew provided rust may fail due to the way in which homebrew installs rust. In this case, uninstall the homebrew version of rust and use [rustup](https://www.rustup.rs/), and librespot should then build.**
+
+## Dependencies
 
 It also requires a C, with portaudio.
 
@@ -19,6 +22,8 @@ On macOS, using homebrew :
 ```shell
 brew install portaudio
 ```
+
+## Build
 
 Once you've cloned this repository you can build *librespot* using `cargo`.
 ```shell
