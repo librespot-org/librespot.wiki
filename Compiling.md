@@ -41,4 +41,4 @@ The default for librespot if to build with `portaudio-backend`.
 | `pulseaudio-backend` | Support for [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/).      |
 | `with-tremor`        | [A fixed point Vorbis decoder.](https://github.com/plietar/rust-tremor) |
 | `with-lewton`        | [Rust vorbis decoder.](https://github.com/RustAudio/lewton)          |
-| `with-dns-sd`        | Builds librespot with [dns-sd](http://www.dns-sd.org/) instead of the default [mDNS](http://www.multicastdns.org/)         |
+| `with-dns-sd`        | Builds librespot with [dns-sd](http://www.dns-sd.org/) instead of the default [mDNS](http://www.multicastdns.org/).         |
