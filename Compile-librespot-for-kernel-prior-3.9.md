@@ -23,7 +23,7 @@ First of all clone the Librespot Repo as well as the rust-mdns Repo from Github:
 git clone https://github.com/librespot-org/librespot.git
 git clone https://github.com/plietar/rust-mdns.git
 ```
-Now we must „patch“ rust-mdns so it does not use the SO_REUSEPORT call. This is quiet simple. Go to rust-mdns->src->address_family.rs and search for the line that says .reuse_port(true)? and simply delete that line. Dont forget to save the file.
+Now we must „patch“ rust-mdns so it does not use the `SO_REUSEPORT` call. This is quiet simple. Go to `rust-mdns->src->address_family.rs` and search for the line that says `.reuse_port(true)?` and simply delete that line. Dont forget to save the file.
 
 Move the whole rust-mdns folder to the librespot folder. Now change into the librespot folder and edit the file Cargo.toml. Under `[dependencies]` search for the line `mdns = { git = „https://github.com/plietar/rust-mdns“ }` an delete it. Scroll a bit back up and add the following lines before the `[dependencies]` block:
 
