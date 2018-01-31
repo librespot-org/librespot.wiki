@@ -36,8 +36,9 @@ The default for librespot if to build with `portaudio-backend`.
 
 | Flag               | Feature                      |
 |--------------------|------------------------------|
-| alsa-backend       | Support for [alsa](https://alsa-project.org).            |
-| portaudio-backend  | Support for [PortAudio](http://www.portaudio.com/)  .      |
-| pulseaudio-backend | Support for [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/).      |
-| with-tremor        | [A fixed point Vorbis decoder.](https://github.com/plietar/rust-tremor) |
-| with-lewton        | [Rust vorbis decoder.](https://github.com/RustAudio/lewton)          |
+| `alsa-backend`       | Support for [alsa](https://alsa-project.org).            |
+| `portaudio-backend`  | Support for [PortAudio](http://www.portaudio.com/)  .      |
+| `pulseaudio-backend` | Support for [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/).      |
+| `with-tremor`        | [A fixed point Vorbis decoder.](https://github.com/plietar/rust-tremor) |
+| `with-lewton`        | [Rust vorbis decoder.](https://github.com/RustAudio/lewton)          |
+| `with-dns-sd`        | Builds librespot with [dns-sd](http://www.dns-sd.org/) instead of the default [mDNS](http://www.multicastdns.org/)         |
