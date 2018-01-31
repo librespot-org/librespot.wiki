@@ -12,4 +12,6 @@
 - [**Cross compiling**](Cross-compiling)
 
 **Further Topics**
-- [**Credits**](Credits)
+- [**Compile librespot for kernel prior 3.9**](Compile-librespot-for-kernel-prior-3.9)
+- [**Authentication**](Authentication)
+- [**Connection**](Connection)
