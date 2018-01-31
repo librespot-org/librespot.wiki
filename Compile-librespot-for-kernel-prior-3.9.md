@@ -1,4 +1,4 @@
-### This has been taken from [here](https://blog.sengotta.net/how-to-compile-librespot-for-orange-pi-or-kernel-prior-3-9/) and has since been updated. Thanks to [Bjoem](https://blog.sengotta.net/author/Bjoern/) for the original write up.  
+### This has been taken from [here](https://blog.sengotta.net/how-to-compile-librespot-for-orange-pi-or-kernel-prior-3-9/) and has since been updated. Thanks to @bjoerns1983 for the original write up.  
 
 On devices with modern Linux Kernels (3.9 onwards) Librespot works without any problems, but if you try to use it with older Kernels and use the discovery feature (no User/Pass required while starting Librespot) you might run into an error.
 
