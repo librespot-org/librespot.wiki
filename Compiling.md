@@ -29,3 +29,15 @@ Once you've cloned this repository you can build *librespot* using `cargo`.
 ```shell
 cargo build --release
 ```
+
+
+### Addition features
+The default for librespot if to build with `portaudio-backend`.
+
+| Flag               | Feature                      |
+|--------------------|------------------------------|
+| alsa-backend       | Support for [alsa](https://alsa-project.org).            |
+| portaudio-backend  | Support for [PortAudio](http://www.portaudio.com/)  .      |
+| pulseaudio-backend | Support for [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/).      |
+| with-tremor        | [A fixed point Vorbis decoder.](https://github.com/plietar/rust-tremor) |
+| with-lewton        | [Rust vorbis decoder.](https://github.com/RustAudio/lewton)          |
