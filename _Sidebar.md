@@ -4,6 +4,7 @@
 - [**Compiling**](Compiling)
 - [**Usage**](Usage)
   - [**Options**](Options)
+  - [**Audio Backends**](Audio-Backends)
 - [**Running in the background**](Running-in-the-background)
 
 **Development**
