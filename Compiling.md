@@ -4,7 +4,7 @@ Please install rust using [rustup](https://www.rustup.rs/)
 
 **If you are building librespot on macOS, the homebrew provided rust may fail due to the way in which homebrew installs rust. In this case, uninstall the homebrew version of rust and use [rustup](https://www.rustup.rs/), and librespot should then build.**  
 
-**A kernel version of 3.9 or higher is required, for versions below this please see [here](Compile-librespot-for-kernel-prior-3.9).***
+**A kernel version of 3.9 or higher is required, for versions below this please see [here](Compile-librespot-for-kernel-prior-3.9).**
 
 ## Dependencies
 
