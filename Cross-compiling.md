@@ -24,7 +24,7 @@ Don't forget to set the `with-tremor` feature flag if your target device does no
 ### SELinux
 If you are running docker on a system with SElLnux (RHEL, Centos, Fedora), add `:Z` to the end of the docker volume argument, to ensure the proper SELinux context is inherited by the directory used as a docker volume.
 
-This yields the following commandlines:
+This yields the following commands:
 ```shell
 docker run -v /tmp/librespot-build:/build:Z librespot-cross
 docker run -v /tmp/librespot-build:/build:Z librespot-cross cargo build --release --no-default-features --features alsa-backend
