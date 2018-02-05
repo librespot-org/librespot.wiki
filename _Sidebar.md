@@ -1,4 +1,4 @@
-[**Home**](https://github.com/ComlOnline/librespot/wiki) 
+[**Home**](https://github.com/librespot-org/librespot/wiki) 
 
 **Getting Started**
 - [**Compiling**](Compiling)
