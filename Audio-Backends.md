@@ -12,3 +12,4 @@ The following backends are currently available :
 - ALSA
 - PortAudio
 - PulseAudio
+- jackaudio-backend
