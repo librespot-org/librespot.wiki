@@ -34,7 +34,7 @@ cargo build --release
 
 
 ### Addition features
-The default for librespot if to build with `portaudio-backend`.
+The default for librespot is to build with `portaudio-backend`, and to use [lewton](https://github.com/RustAudio/lewton) as the decoder (pure rust vorbis implementation).
 
 | Flag               | Feature                      |
 |--------------------|------------------------------|
@@ -43,5 +43,5 @@ The default for librespot if to build with `portaudio-backend`.
 | `pulseaudio-backend` | Support for [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/).      |
 | `jackaudio-backend` | Support for [JACK](http://www.jackaudio.org/).      |
 | `with-tremor`        | [A fixed point Vorbis decoder.](https://github.com/plietar/rust-tremor) |
-| `with-lewton`        | [Rust vorbis decoder.](https://github.com/RustAudio/lewton)          |
+| `with-vorbis`        | [Rust libvorbis bindings.](https://github.com/tomaka/vorbis-rs)          |
 | `with-dns-sd`        | Builds librespot with [dns-sd](http://www.dns-sd.org/) instead of the default [mDNS](http://www.multicastdns.org/).         |
