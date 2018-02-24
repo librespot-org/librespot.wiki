@@ -12,7 +12,7 @@
 | Option   | p     | password            | Password                                        | PASSWORD    |
 | Flag     |       | disable-discovery   | Disable discovery mode                          |             |
 | Option   |       | backend             | Audio backend to use. Use '?' to list options   | BACKEND     |
-| Option   |       | device              | Audio device to use. Use '?' to list options    | DEVICE      |
+| Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the portaudio backend)  | DEVICE      |
 | Option   |       | mixer               | Mixer to use                                    | MIXER       |
 | Option   |       | initial-volume      | Initial volume in %, once connected [0-100]     | VOLUME      |
 
