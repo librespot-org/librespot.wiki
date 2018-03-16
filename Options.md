@@ -14,3 +14,5 @@
 | Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the portaudio backend)  | DEVICE      |
 | Option   |       | mixer               | Mixer to use                                    | MIXER       |
 | Option   |       | initial-volume      | Initial volume in %, once connected [0-100]     | VOLUME      |
+| Flag     |       | enable-volume-normalisation | Enables volume normalisation for librespot |          |
+| Flag     |       | linear-volume      | Enables linear volume scaling instead of logarithmic (default) scaling     |             |
