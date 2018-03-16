@@ -5,7 +5,7 @@
 | Required | n     | name                | Device name                                     | NAME        |
 | Option   |       | device-type         | Displayed device type                           | DEVICE_TYPE |
 | Option   | b     | bitrate             | Bitrate (96, 160 or 320). Defaults to 160       | BITRATE     |
-| Option   |       | onevent             |                                                 | PROGRAM     |
+| Option   |       | onevent             | The path to a script that gets run when one of librespot's events is triggered.      | PROGRAM     |
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
 | Option   | u     | username            | Username to sign in with                        | USERNAME    |
 | Option   | p     | password            | Password                                        | PASSWORD    |
@@ -15,4 +15,6 @@
 | Option   |       | mixer               | Mixer to use                                    | MIXER       |
 | Option   |       | initial-volume      | Initial volume in %, once connected [0-100]     | VOLUME      |
 | Flag     |       | enable-volume-normalisation | Enables volume normalisation for librespot |          |
+| Option   |       | normalisation-pregain | A numeric value for pregain (dB). Only used when normalisation active. | PREGAIN   |
 | Flag     |       | linear-volume      | Enables linear volume scaling instead of logarithmic (default) scaling     |             |
+| Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     | VOLUME      |
