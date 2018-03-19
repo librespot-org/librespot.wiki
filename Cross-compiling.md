@@ -21,6 +21,11 @@ docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release 
 
 Don't forget to set the `with-tremor` feature flag if your target device does not have floating-point capabilities.
 
+For Raspberry Pi you can run:
+```
+docker run -v /tmp/librespot-build:/build librespot-cross contrib/docker-build-pi-armv6hf.sh
+```
+
 ### SELinux
 If you are running docker on a system with SELinux (RHEL, Centos, Fedora), add `:Z` to the end of the docker volume argument, to ensure the proper SELinux context is inherited by the directory used as a docker volume.
 
