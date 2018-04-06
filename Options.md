@@ -18,3 +18,4 @@
 | Option   |       | normalisation-pregain | A numeric value for pregain (dB). Only used when normalisation active. | PREGAIN   |
 | Flag     |       | linear-volume      | Enables linear volume scaling instead of logarithmic (default) scaling     |             |
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     | VOLUME      |
+| Option   |       | proxy              | Use a proxy for resolving the access point. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the ```HTTP_PROXY``` environment variable. |          |
