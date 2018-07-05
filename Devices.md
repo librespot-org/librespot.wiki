@@ -1,5 +1,5 @@
 # alsa
-For alsa backend, devices passed through the --device option should be written exactly as output by aplay -L.
+For alsa backend, device passed through the --device option should be written exactly as output by aplay -L.
 
 For instance, with
 
