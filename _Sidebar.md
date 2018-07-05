@@ -5,6 +5,7 @@
 - [**Usage**](Usage)
   - [**Options**](Options)
   - [**Audio Backends**](Audio-Backends)
+  - [**Devices**](Devices)
 - [**Running in the background**](Running-in-the-background)
 
 **Development**
