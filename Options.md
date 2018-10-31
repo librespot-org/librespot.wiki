@@ -11,8 +11,11 @@
 | Option   | p     | password            | Password                                        | PASSWORD    |
 | Flag     |       | disable-discovery   | Disable discovery mode                          |             |
 | Option   |       | backend             | Audio backend to use. Use '?' to list options   | BACKEND     |
-| Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the portaudio backend)  | DEVICE      |
-| Option   |       | mixer               | Mixer to use                                    | MIXER       |
+| Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the `portaudio`/`alsa` backend)  | DEVICE      |
+| Option   |       | mixer               | Mixer to use (`softmixer`/`alsa`)               | MIXER       |
+| Option   |       | mixer-name          | `alsa` mixer name e.g `PCM` or `Master`. Defaults to `PCM` | MIXER_NAME  |
+| Option   |       | mixer-card          | `alsa` mixer card, e.g `hw:0` or similar from `aplay -l`. Defaults to `default`  | MIXER_CARD  |
+| Option   |       | mixer-index         | `alsa` mixer index, Index of the cards mixer. Defaults to 0 | MIXER_INDEX |
 | Option   |       | initial-volume      | Initial volume in %, once connected [0-100]     | VOLUME      |
 | Flag     |       | enable-volume-normalisation | Enables volume normalisation for librespot |          |
 | Option   |       | normalisation-pregain | A numeric value for pregain (dB). Only used when normalisation active. | PREGAIN   |
