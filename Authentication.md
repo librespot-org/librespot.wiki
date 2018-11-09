@@ -56,7 +56,10 @@ login_data = AES192-DECRYPT(key, data)
 ```
 
 ## Facebook based Authentication
-The client starts an HTTPS server, and makes the user visit
+
+Facebook authentication is currently broken due to Spotify changing the authentication flow. The details of how the new flow works are detailed in https://github.com/librespot-org/librespot/issues/244 and will be implemented at some point in the future.
+
+~~The client starts an HTTPS server, and makes the user visit
 `https://login.spotify.com/login-facebook-sso/?csrf=CSRF&port=PORT`
 in their browser, where CSRF is a random token, and PORT is the HTTPS server's port.
 
@@ -71,5 +74,5 @@ The client must then contact Facebook's API at
 `https://graph.facebook.com/me?fields=id&access_token=TOKEN`
 in order to retrieve the user's Facebook ID.
 
-The Facebook ID is the `username`, the TOKEN the `auth_data`, and `auth_type` is set to `AUTHENTICATION_FACEBOOK_TOKEN`.
+The Facebook ID is the `username`, the TOKEN the `auth_data`, and `auth_type` is set to `AUTHENTICATION_FACEBOOK_TOKEN`.~~
 
