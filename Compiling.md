@@ -7,8 +7,8 @@ Please install rust using [rustup](https://www.rustup.rs/)
 **A kernel version of 3.9 or higher is required, for versions below this please see [here](Compile-librespot-for-kernel-prior-3.9).**
 
 ## Dependencies
-
-It also requires a C, with portaudio.
+### Default backend - `PortAudio`
+Building requires a C compiler, with portaudio.
 
 On debian / ubuntu, the following command will install these dependencies :
 ```shell
@@ -23,6 +23,14 @@ sudo dnf install portaudio-devel make gcc
 On macOS, using homebrew :
 ```shell
 brew install portaudio
+```
+
+### Alsa backend
+Additionally requires `pkg-config` and `alsa` libs to be installed.
+
+On debian / ubuntu, the following command will install these dependencies :
+```
+apt install libasound2-dev pkg-config
 ```
 
 ## Build
