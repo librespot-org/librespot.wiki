@@ -29,7 +29,7 @@ brew install portaudio
 Additionally requires `pkg-config` and `alsa` libs to be installed.
 
 On debian / ubuntu, the following command will install these dependencies :
-```
+```shell
 apt install libasound2-dev pkg-config
 ```
 
