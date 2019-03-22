@@ -21,7 +21,7 @@ The following backends are currently available:
 Most backends don't require specific setup. Some however do.
 
 #### ALSA 
-The right alsa device needs to be passed to `librespot` via the `--device` flag. The alsa terminology of `hw:X,Y` is used, where `X` is the card number, and `Y` is the device number. This can be determined by:
+The right device needs to be passed to `librespot` via the `--device` flag. The `alsa` terminology of `hw:X,Y` is used, where `X` is the card number, and `Y` is the device number. This can be determined by:
 ```shell
 ~/librespot$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
