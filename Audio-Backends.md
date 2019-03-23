@@ -11,9 +11,10 @@ target/release/librespot [...] --backend portaudio
 
 The following backends are currently available:
 - Rodio (Default)
-  - Uses ALSA on linux, so development packages are required to build. Other platforms should work natively.
+  - Uses ALSA on linux, so development packages are required to build.
+  - Mac OS Windows should work without any dependencies.
 - ALSA
-  - Linux build dependencies: `libasound2-dev` on Debian and on Fedora you can use the `alsa-lib-devel`
+  - Linux build dependencies: `libasound2-dev` on Debian and `alsa-lib-devel` on Fedora
 - PortAudio
 - PulseAudio
 - JACK
