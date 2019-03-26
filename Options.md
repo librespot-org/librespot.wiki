@@ -12,7 +12,7 @@
 | Flag     |       | disable-discovery   | Disable discovery mode                          |             |
 | Option   |       | backend             | Audio backend to use. Use '?' to list options   | BACKEND     |
 | Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the `portaudio`/`alsa` backend)  | DEVICE      |
-| Option   |       | mixer               | Mixer to use (`softvol`)               | MIXER       |
+| Option   |       | mixer               | Mixer to use (`softvol`|`alsa`)               | MIXER       |
 | Option   |       | mixer-name          | `alsa` mixer name e.g `PCM` or `Master`. Defaults to `PCM` | MIXER_NAME  |
 | Option   |       | mixer-card          | `alsa` mixer card, e.g `hw:0` or similar from `aplay -l`. Defaults to `default`  | MIXER_CARD  |
 | Option   |       | mixer-index         | `alsa` mixer index, Index of the cards mixer. Defaults to 0 | MIXER_INDEX |
