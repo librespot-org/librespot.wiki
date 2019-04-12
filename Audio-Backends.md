@@ -19,6 +19,7 @@ The following backends are currently available:
 - PulseAudio
 - JACK
 - Pipe
+- SDL
 
 ### Usage
 Most backends don't require specific setup. Some however do.
