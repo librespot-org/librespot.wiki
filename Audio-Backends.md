@@ -76,3 +76,9 @@ Thus, in this example the settings would be:
         --mixer="alsa" --mixer-card="hw:0" --mixer-name="Master" \
 ```
 NOTE: `librespot` you might want to turn on `--linear-volume` when utilising a hardware mixer.
+
+#### Pipe
+
+The pipe back-end requires very minimal setup provided you have an audio player which can accept and process the output correctly.
+
+The pipe outputs the data as raw stereo 16bit 44.1KHz bytes. This is true for any bitrate (quality) setting.
