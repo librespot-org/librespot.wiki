@@ -22,3 +22,7 @@
 | Flag     |       | linear-volume      | Enables linear volume scaling instead of logarithmic (default) scaling     |             |
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     |       |
 | Option   |       | proxy              | Use a proxy for resolving the access point. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the ```HTTP_PROXY``` environment variable. |          |
+
+## Device types
+
+The options for device type (set with the `--device-type` flag) are `unknown`, `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), and `audiodongle`. The default setting is `speaker`.
