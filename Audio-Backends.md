@@ -1,28 +1,32 @@
 *librespot* supports various audio backends. Multiple backends can be enabled at compile time by enabling the
 corresponding cargo feature. By default, only Rodio is enabled.
 
-### Building
-A specific backend can selected at runtime using the `--backend` switch.
+See the [Compiling](Compiling) page for information on building specific backends into librespot.
 
+### Building
 ```shell
-cargo build --release --features portaudio-backend
 target/release/librespot [...] --backend portaudio
 ```
 
 The following backends are currently available:
 - Rodio (Default)
   - Uses ALSA on linux, so development packages are required to build.
-  - Mac OS Windows should work without any dependencies.
-- ALSA
+  - Mac OS and Windows should work out of the box.
+- ALSA `--backend alsa`
   - Linux build dependencies: `libasound2-dev` on Debian and `alsa-lib-devel` on Fedora
-- PortAudio
-- PulseAudio
-- JACK
-- Pipe
-- SDL
+- PortAudio `--backend portaudio`
+- PulseAudio `--backend pulseaudio`
+- JACK `--backend jackaudio`
+- SDL `--backend sdl`
+- Pipe `--backend pipe`
+  - Always included during compilation, will require a separate solution to play back the audio.
 
 ### Usage
-Most backends don't require specific setup. Some however do.
+**--backend** Is used to select the audio playback engine. e.g. `--backend portaudio`
+
+**--device** Is used to select a specific audio device. Some backends will list available audio devices when passing `--device ?`.
+
+Most backends don't require specific setup and try to have sane defaults.
 
 #### ALSA 
 The right device needs to be passed to `librespot` via the `--device` flag. The `alsa` terminology of `hw:X,Y` is used, where `X` is the card number, and `Y` is the device number. This can be determined by:
@@ -75,7 +79,7 @@ Thus, in this example the settings would be:
         --device="hw:0,0" \
         --mixer="alsa" --mixer-card="hw:0" --mixer-name="Master" \
 ```
-NOTE: `librespot` you might want to turn on `--linear-volume` when utilising a hardware mixer.
+**NOTE:** You might want to turn on `--linear-volume` when utilising a hardware mixer with Librespot
 
 #### Pipe
 
