@@ -11,9 +11,6 @@ which are not available in the official library.
 
 Note: librespot only works with Spotify Premium
 
-# This Fork
-As the origin is no longer maintained I wanted to have a place for a version of librespot with other peoples forks and features merged.
-
 ## Disclaimer
 Using this code to connect to Spotify's API is probably forbidden by them.
 Use at your own risk.
