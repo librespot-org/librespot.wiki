@@ -3,7 +3,7 @@ Rust **1.32.0 or later** is required to build librespot, we recommend installing
 
 **If you are building librespot on macOS, the homebrew provided rust may fail due to the way in which homebrew installs rust. In this case, uninstall the homebrew version of rust and use [rustup](https://www.rustup.rs/), and librespot should then build.**  
 
-**A kernel version of 3.9 or higher is required.**
+**A kernel version of 3.9 or higher is required. For info on compiling for older kernels see: [Compile-librespot-for-kernel-prior-3.9](Compile-librespot-for-kernel-prior-3.9)**
 
 ## Build
 Once you've cloned this repository you can build *librespot* using `cargo`.
