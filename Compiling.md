@@ -54,6 +54,7 @@ The default for librespot is to build with `rodio-backend`, and to use [lewton](
 | `portaudio-backend`  | Support for [PortAudio](http://www.portaudio.com/).      |
 | `pulseaudio-backend` | Support for [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/). |
 | `jackaudio-backend`  | Support for [JACK](http://www.jackaudio.org/). |
+| `sdl-backend`        | Support for [SDL2](https://www.libsdl.org/). |
 | `with-tremor`        | [A fixed point Vorbis decoder.](https://github.com/plietar/rust-tremor) |
 | `with-vorbis`        | [Rust libvorbis bindings.](https://github.com/tomaka/vorbis-rs) |
-| `with-dns-sd`        | Builds librespot with [dns-sd](http://www.dns-sd.org/) instead of the default [mDNS](http://www.multicastdns.org/).         |
+| `with-dns-sd`        | Uses [dns-sd](http://www.dns-sd.org/) instead of the default [mDNS](http://www.multicastdns.org/) for LAN discovery. |
