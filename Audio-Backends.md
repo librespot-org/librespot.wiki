@@ -3,10 +3,8 @@ corresponding cargo feature. By default, only Rodio is enabled.
 
 See the [Compiling](Compiling) page for information on building specific backends into librespot.
 
-### Building
-```shell
-target/release/librespot [...] --backend portaudio
-```
+### Usage
+**--backend** Is used to select the audio playback engine.
 
 The following backends are currently available:
 - Rodio (Default)
@@ -20,9 +18,6 @@ The following backends are currently available:
 - SDL `--backend sdl`
 - Pipe `--backend pipe`
   - Always included during compilation, will require a separate solution to play back the audio.
-
-### Usage
-**--backend** Is used to select the audio playback engine. e.g. `--backend portaudio`
 
 **--device** Is used to select a specific audio device. Some backends will list available audio devices when passing `--device ?`.
 
