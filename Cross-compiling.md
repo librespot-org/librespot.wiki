@@ -26,7 +26,7 @@ For Raspberry Pi you can run:
 docker run -v /tmp/librespot-build:/build librespot-cross contrib/docker-build-pi-armv6hf.sh
 ```
 
-To resolve the error message `librespot: Error getting 1120 bytes thread-local storage: No such file or directory` on older Raspberry Pi devices (armv6) will require the following additional compilation option:
+To resolve the error message `librespot: Error getting 1120 bytes thread-local storage: No such file or directory` on older Raspberry Pi devices (armv6 - target: musleabihf) will require the following additional compilation option:
 ```
 RUSTFLAGS="-C target-feature=-crt-static"
 ```
