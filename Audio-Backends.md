@@ -150,3 +150,16 @@ A few obvious examples of **sinks** include:
 To truly understand the capabilities of audio processing and sinks in GStreamer, you need to look at the GStreamer plugins list [here](https://thiblahute.github.io/GStreamer-doc/plugins.html?gi-language=c).
 
 This is just a start, though. There are many proprietary, as well as system-specific GStreamer plugins that have been written over the years. A lot of smartphones and embedded chipsets have GStreamer elements for processing and/or output, and some of these are "non-standard" and wouldn't work with other librespot plugins.
+
+**A caveat about GStreamer Plugin Availability**
+
+Not every build/installation of GStreamer is created equal. Depending on your platform, and the elements that your GStreamer installation has available, you may not be able to run some or any of the pipeline examples here.
+
+You should be aware that upstream GStreamer maintains the following major plugin "bundles":
+
+ - gst-plugins-base: These are the true "core" plugins of GStreamer; without these, the librespot GStreamer backend won't work.
+ - gst-plugins-good: A bundle of well-supported and tested plugins that are fully compatible with the core GStreamer license.
+ - gst-plugins-bad: A bundle of less well-supported plugins that are fully compatible with the core GStreamer license. Some of these might be very stable and well-tested, but they may end up staying in -bad for legacy reasons (it would break a lot of code if they move a -bad plugin to -good). Some of these may coincidentally work, but lack a maintainer.
+ - gst-plugins-ugly: A bundle of plugins with licensing issues. Basically, it might violate some law somewhere if you distribute certain ones of these plugins with the rest of GStreamer due to license compatibility and/or patent issues. Some of the -ugly plugins no longer have licensing issues, but remain here again for compatibility reasons. Consult a lawyer if you are in doubt; this Wiki does not provide legal advice.
+
+These three plugin bundles do not consist of **all** GStreamer plugins that have ever been written, but they do contain the majority. For the other system-specific ones that may or may not exist for your operating system or hardware, consult your hardware or OS vendor.
