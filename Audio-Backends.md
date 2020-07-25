@@ -163,3 +163,7 @@ You should be aware that upstream GStreamer maintains the following major plugin
  - gst-plugins-ugly: A bundle of plugins with licensing issues. Basically, it might violate some law somewhere if you distribute certain ones of these plugins with the rest of GStreamer due to license compatibility and/or patent issues. Some of the -ugly plugins no longer have licensing issues, but remain here again for compatibility reasons. Consult a lawyer if you are in doubt; this Wiki does not provide legal advice.
 
 These three plugin bundles do not consist of **all** GStreamer plugins that have ever been written, but they do contain the majority. For the other system-specific ones that may or may not exist for your operating system or hardware, consult your hardware or OS vendor.
+
+If you are running a modifiable system and can rebuild GStreamer itself or some of these plugin libraries from source code, or install them from your package manager, you may be able to "add on" more GStreamer plugins by installing one or more of these plugin bundles.
+
+For example, on Ubuntu or Debian, you can use `apt` to search for `gst-plugins` or `gstreamer` and install the requisite plugin packages to get many more plugins than may be installed by default.
