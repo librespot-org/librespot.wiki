@@ -75,7 +75,7 @@ Thus, in this example the settings would be:
         --device="hw:0,0" \
         --mixer="alsa" --mixer-card="hw:0" --mixer-name="Master" \
 ```
-**NOTE:** You might want to turn on `--linear-volume` when utilising a hardware mixer with Librespot
+**NOTE:** You might want to turn on the linear volume mapping `--volume-ctrl linear` when utilising a hardware mixer with Librespot
 
 #### Pipe
 
