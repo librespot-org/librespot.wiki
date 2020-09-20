@@ -21,5 +21,6 @@
 | Option   |       | normalisation-pregain | A numeric value for pregain (dB). Only used when normalisation active. | PREGAIN   |
 | Option   |       | volume-ctrl        | `[linear, log, fixed]` Choose between a logarithmic  (default), linear, or fixed volume scaling. |             |
 |Flag      |       | disable-gapless| Disables gapless playback by forcing the sink to close b/w tracks | |
+|Flag      |       | autoplay| Autoplay similar songs when your music ends | |
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     |       |
 | Option   |       | proxy              | Use a proxy for resolving the access point. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. |          |
