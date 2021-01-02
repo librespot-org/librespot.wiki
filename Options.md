@@ -1,6 +1,7 @@
 | Type     | Short | Long                | Description                                     | Hint        |
 |----------|-------|---------------------|-------------------------------------------------|-------------|
 | Option   | c     | cache               | Path to a directory where files will be cached. | CACHE       |
+| Option   |       | system-cache        | Path to a directory where system files (credentials, volume) will be cached. Can be different from cache option value. | SYSTEM_CACHE |
 | Flag     |       | disable-audio-cache | Disable caching of the audio data.              |             |
 | Required | n     | name                | Device name                                     | NAME        |
 | Option   |       | device-type         | The displayed device type in Spotify clients. Can be `unknown`, `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), and `audiodongle`. Defaults to `speaker` | DEVICE_TYPE |
