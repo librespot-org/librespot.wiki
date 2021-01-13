@@ -40,3 +40,13 @@ sudo supervisorctl status
 ```
 
 For a full list of supervisor options see [here](http://supervisord.org/configuration.html#program-x-section-settings).
+
+### When using the PulseAudio backend
+
+In case you would like to use the pulseaudio backend, you will need to specify the XDG_RUNTIME_DIR environment variable for librespot to connect to the pulseaudio server. For example, add the following line to /etc/supervisor/conf.d/librespot.conf:
+
+```
+environment=XDG_RUNTIME_DIR="/run/user/1000"
+```
+
+You might have to edit 1000 to the id of your user.
