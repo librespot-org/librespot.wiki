@@ -19,6 +19,7 @@
 | Option   |       | mixer-index         | `alsa` mixer index, Index of the cards mixer. Defaults to 0 | MIXER_INDEX |
 | Option   |       | initial-volume      | Initial volume in %, once connected [0-100]     | VOLUME      |
 | Flag     |       | enable-volume-normalisation | Enables volume normalisation for librespot |          |
+| Option   |       | normalisation-gain-type | Specify the normalisation gain type to use - [track, album]. Default is album. | GAIN_TYPE |
 | Option   |       | normalisation-pregain | A numeric value for pregain (dB). Only used when normalisation active. | PREGAIN   |
 | Option   |       | volume-ctrl        | `[linear, log, fixed]` Choose between a logarithmic  (default), linear, or fixed volume scaling. |             |
 |Flag      |       | disable-gapless| Disables gapless playback by forcing the sink to close b/w tracks | |
