@@ -29,6 +29,7 @@ Here is a full list of available "features" and a short description.
 | `portaudio-backend` | Audio playback using [PortAudio](http://www.portaudio.com/).      |
 | `pulseaudio-backend`| Audio playback using [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/). |
 | `jackaudio-backend` | Audio playback using [JACK](http://www.jackaudio.org/). |
+| `rodiojack-backend` | Audio playback using [JACK](http://www.jackaudio.org/) via [Rodio](https://github.com/RustAudio/rodio). This backend is only supported on linux as is. |
 | `sdl-backend`       | Audio playback using [SDL2](https://www.libsdl.org/). |
 | `gstreamer-backend` | Audio playback using [GStreamer](https://gstreamer.freedesktop.org/). |
 | `with-tremor`       | Vorbis decoding using the fixed-point [Tremor](https://github.com/plietar/rust-tremor) library. |
@@ -69,6 +70,12 @@ brew install portaudio
 Finally enable the feature in cargo:
 ```
 cargo build --release --features portaudio-backend
+```
+### Rodiojack backend
+On debian / ubuntu, the following command will install these dependencies :
+
+```
+apt install libjack-dev
 ```
 
 ### GStreamer backend
