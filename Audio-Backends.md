@@ -15,6 +15,7 @@ The following backends are currently available:
 - PortAudio `--backend portaudio`
 - PulseAudio `--backend pulseaudio`
 - JACK `--backend jackaudio`
+- JACK over rodio `--backend rodiojack`
 - SDL `--backend sdl`
 - Pipe `--backend pipe`
   - Always included during compilation, will require a separate solution to play back the audio.
