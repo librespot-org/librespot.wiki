@@ -82,7 +82,9 @@ Thus, in this example the settings would be:
 
 The pipe back-end requires very minimal setup provided you have an audio player which can accept and process the output correctly.
 
-The pipe outputs the data as raw stereo 16bit 44.1KHz bytes. This is true for any bitrate (quality) setting.
+By default, the pipe outputs the data as raw stereo 16bit 44.1KHz bytes. If the option --passthrough is added, then pipe outputs the raw Ogg data 
+
+This is true for any bitrate (quality) setting.
 
 #### GStreamer
 
