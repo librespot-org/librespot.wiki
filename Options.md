@@ -26,3 +26,4 @@
 |Flag      |       | autoplay| Autoplay similar songs when your music ends | |
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     |       |
 | Option   |       | proxy              | Use a proxy for resolving the access point. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. |          |
+| Option   |       | passthrough        | output raw Ogg data (needs `pipe` backend)         |            |
