@@ -82,9 +82,9 @@ Thus, in this example the settings would be:
 
 The pipe back-end requires very minimal setup provided you have an audio player which can accept and process the output correctly.
 
-By default, the pipe outputs the data as raw stereo 16bit 44.1KHz bytes. If the option --passthrough is set, then pipe outputs the raw Ogg data 
+By default, the pipe outputs the data as raw stereo 16bit 44.1KHz bytes. If the option --passthrough is set, then pipe outputs the raw Ogg data. This is true for any bitrate (quality) setting.
 
-This is true for any bitrate (quality) setting.
+The passthrough decoder copies the entire encoded audio to stdout, untouched. Multiple tracks are chained and will be recognized as independent 'streams' (per Ogg format). Seeking within one track will extend or shorten it, but it will remain the same Ogg 'stream'. Skipping will shorten the current track and start a new Ogg 'stream' but the 'end of stream' flag for the skipped track will be missing. It is a slight non-conformity to Ogg format although all tested players accept it.
 
 #### GStreamer
 
