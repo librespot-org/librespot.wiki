@@ -123,3 +123,10 @@ For MinGW64, you should do the following things:
 It is also possible to use third-party GStreamer builds in many cases, because Windows doesn't care whether compiled .DLL files were built with MinGW or Visual C++. There are official GStreamer binaries for Windows available [here](https://gstreamer.freedesktop.org/data/pkg/windows/) and you can drop the DLLs into the same directory as your librespot.exe to have it pick them up.
 
 As a final option, in case commonly available builds don't have the plugins you're looking for, you can build GStreamer from source. By far, the easiest way to build GStreamer from source on Windows is using MSYS2.
+
+### With DNS-SD
+
+On debian / ubuntu, the following command will install the build dependencies :
+```shell
+apt install libavahi-compat-libdnssd-dev pkg-config
+```
