@@ -33,3 +33,25 @@
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     |       |
 | Option   |       | proxy              | Use a proxy for resolving the access point. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. |          |
 | Option   |       | passthrough        | output raw Ogg data to stdout (needs `pipe` backend)         |            |
+
+# Volume normalisation
+
+`librespot` supports ReplayGain volume normalisation, with the ReplayGain values provided by Spotify in the Ogg streams. As of `librespot` 0.2.0, there are two types of volume normalisation methods available:
+
+## Basic
+The volume is increased or decreased as per the average ReplayGain of that track or its album. If that would result in peaks over a certain threshold (hard-coded at 0 dBFS for `librespot` up to 0.1.6; -1 dBFS and configurable as of `librespot` 0.2.0), then the volume increase is limited so that the peak is exactly 0 dBFS. This gain is fixed for the entire duration of the track.
+
+This is the only limiter available in `librespot` up to 0.1.6.
+
+## Dynamic
+(as of `librespot` 0.2.0) 
+
+Again the volume is increased or decreased as per the average ReplayGain of that track or its album. However, if this now results in peaks over the threshold (-1 dBFS by default), the gain is dynamically reduced for the duration of that peak, then recovered to the original target gain. This length of the attack and release for this reduction and recovery from zero to full effect by default mimic the Spotify client, and are configurable.
+
+During the attack and release period, the rate of change from zero to full effect (the "knee") has a configurable steepness. By default this is 1.0, which means a linear slope. Values above 1.0 yield softer knees with a more gentle start and end but steeper rate of change mid-way. Values below 1.0 start and stop more sharply, and are flatter in between. Values of 0.0 and below first give an impulse response, then invert the limiter, and should not be used.
+
+# Output format
+
+`librespot` up to 0.1.6 always outputs 16-bit samples, except for JACK Audio where it converts to 32-bit output *after* volume control.
+
+As of `librespot` 0.2.0, the audio output is still 16-bit by default, but can be configured to output 32-bit floating point (`F32`), 32-bit integer (`S32`), 24-bit PCM in a 32-bit word (`S24`) or 24-bit integer packed as three bytes (`S24_3`). Software volume control and normalisation is done *before* sample conversion, so that there is no loss of dynamic range.
