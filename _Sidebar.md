@@ -16,3 +16,5 @@
 - [**Librespot for kernel < 3.9**](Compile-librespot-for-kernel-prior-3.9)
 - [**Authentication**](Authentication)
 - [**Connection**](Connection)
+
+[**FAQ**](FAQ)
