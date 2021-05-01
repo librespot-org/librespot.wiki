@@ -2,8 +2,9 @@
 |----------|-------|---------------------|-------------------------------------------------|-------------|
 | Option   | c     | cache               | Path to a directory where files will be cached. | CACHE       |
 | Option   |       | system-cache        | Path to a directory where system files (credentials, volume) will be cached. Can be different from cache option value. | SYSTEM_CACHE |
+| Option   |       | cache-size-limit    | Limits the size of the cache for audio files. It's possible to use suffixes like K, M or G. | CACHE_SIZE_LIMIT |
 | Flag     |       | disable-audio-cache | Disable caching of the audio data.              |             |
-| Required | n     | name                | Device name                                     | NAME        |
+| Option   | n     | name                | Device name                                     | NAME        |
 | Option   |       | device-type         | The displayed device type in Spotify clients. Can be `unknown`, `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), and `audiodongle`. Defaults to `speaker` | DEVICE_TYPE |
 | Option   | b     | bitrate             | Bitrate (96, 160 or 320). Defaults to 160       | BITRATE     |
 | Option   |       | onevent             | The path to a script that gets run when one of librespot's events is triggered.      | PROGRAM     |
