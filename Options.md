@@ -28,7 +28,7 @@
 | Option   |       | normalisation-attack | Attack time (ms) in which the dynamic limiter is reducing gain. Default is 5. | ATTACK |
 | Option   |       | normalisation-release | Release or decay time (ms) in which the dynamic limiter is restoring gain. Default is 100. | RELEASE |
 | Option   |       | normalisation-knee | Knee steepness of the dynamic limiter. Default is 1.0. | KNEE |
-| Option   |       | volume-ctrl        | `[linear, log, fixed]` Choose between a logarithmic  (default), linear, or fixed volume scaling. |             |
+| Option   |       | volume-ctrl        | `[linear, log, fixed]` Choose between a logarithmic  (default), linear, or fixed (no volume control) volume scaling. |             |
 |Flag      |       | disable-gapless| Disables gapless playback by forcing the sink to close b/w tracks | |
 |Flag      |       | autoplay| Autoplay similar songs when your music ends | |
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     |       |
