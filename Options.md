@@ -51,6 +51,20 @@ Again the volume is increased or decreased as per the average ReplayGain of that
 
 During the attack and release period, the rate of change from zero to full effect (the "knee") has a configurable steepness. By default this is 1.0, which means a linear slope. Values above 1.0 yield softer knees with a more gentle start and end but steeper rate of change mid-way. Values below 1.0 start and stop more sharply, and are flatter in between. Values of 0.0 and below first give an impulse response, then invert the limiter, and should not be used.
 
+The equivalent `librespot` options to match the volume normalisation settings in official Spotify clients are:
+  
+**Loud**
+
+`--enable-volume-normalisation --normalisation-pregain 6`
+
+**Normal (Default)**
+
+`--enable-volume-normalisation --normalisation-pregain 3`
+
+**Quiet**
+
+`--enable-volume-normalisation --normalisation-pregain -5`
+
 # Output format
 
 `librespot` up to 0.1.6 always outputs 16-bit samples, except for JACK Audio where it converts to 32-bit output *after* volume control.
