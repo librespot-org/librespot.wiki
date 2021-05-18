@@ -1,5 +1,5 @@
 ## Rust
-Rust **1.32.0 or later** is required to build librespot, we recommend installing rust using [rustup](https://www.rustup.rs/).
+Rust **1.48.0 or later** is required to build librespot, we recommend installing rust using [rustup](https://www.rustup.rs/).
 
 **If you are building librespot on macOS, the homebrew provided rust may fail due to the way in which homebrew installs rust. In this case, uninstall the homebrew version of rust and use [rustup](https://www.rustup.rs/), and librespot should then build.**  
 
@@ -34,7 +34,7 @@ Here is a full list of available "features" and a short description.
 | `gstreamer-backend` | Audio playback using [GStreamer](https://gstreamer.freedesktop.org/). |
 | `with-tremor`       | Vorbis decoding using the fixed-point [Tremor](https://github.com/plietar/rust-tremor) library. |
 | `with-vorbis`       | Vorbis decoding using [libvorbis bindings](https://github.com/tomaka/vorbis-rs). |
-| `with-dns-sd`       | LAN discovery using [dns-sd](http://www.dns-sd.org/) instead of the default [mDNS](http://www.multicastdns.org/). |
+| `with-dns-sd`       | LAN discovery using avahi or bonjour daemon instead of responding on dns-sd requests itself. Does not work on Windows. For more details see below. |
 
 ## Dependencies
 ### Default backend - Rodio
@@ -126,7 +126,12 @@ As a final option, in case commonly available builds don't have the plugins you'
 
 ### With DNS-SD
 
-On debian / ubuntu, the following command will install the build dependencies :
+This feature is currently not available for Windows, but we're working on better solutions.
+
+On debian / ubuntu, the following command will install the build dependencies:
 ```shell
 apt install libavahi-compat-libdnssd-dev pkg-config
 ```
+
+If `with-dns-sd` is enabled, librespot will crash if avahi or bonjour is not running. On the other hand, if `with-dns-sd` was not enabled, librespot might interfere with avahi, bonjour or other librespot instances if running, or even crash on some OSs.
+
