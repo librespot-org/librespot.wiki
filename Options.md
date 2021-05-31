@@ -1,5 +1,7 @@
 | Type     | Short | Long                | Description                                     | Hint        |
 |----------|-------|---------------------|-------------------------------------------------|-------------|
+| Option   | h     | help               | Print a list of options and flags. |        |
+| Option   | V     | version               | Display a librespot version string. |       |
 | Option   | c     | cache               | Path to a directory where files will be cached. | CACHE       |
 | Option   |       | system-cache        | Path to a directory where system files (credentials, volume) will be cached. Can be different from cache option value. | SYSTEM_CACHE |
 | Option   |       | cache-size-limit    | Limits the size of the cache for audio files. It's possible to use suffixes like K, M or G. | CACHE_SIZE_LIMIT |
@@ -7,14 +9,16 @@
 | Option   | n     | name                | Device name                                     | NAME        |
 | Option   |       | device-type         | The displayed device type in Spotify clients. Can be `unknown`, `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), and `audiodongle`. Defaults to `speaker` | DEVICE_TYPE |
 | Option   | b     | bitrate             | Bitrate (96, 160 or 320). Defaults to 160       | BITRATE     |
-| Option   |       | onevent             | The path to a script that gets run when one of librespot's events is triggered.      | PROGRAM     |
+| Option   |       | onevent             | The path to a script that gets run when one of librespot's events is triggered. | PROGRAM |
+| Flag   |       | emit-sink-events             | Run program set by `onevent` before sink is opened and after it is closed. | |
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
 | Option   | u     | username            | Username to sign in with                        | USERNAME    |
 | Option   | p     | password            | Password                                        | PASSWORD    |
 | Flag     |       | disable-discovery   | Disable discovery mode                          |             |
 | Option   |       | backend             | Audio backend to use. Use '?' to list options   | BACKEND     |
 | Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the `rodio`/`portaudio`/`alsa` backends)  | DEVICE      |
-| Option   |       | format              | Output format (`F32`, `S32`, `S24`, `S24_3` or `S16`). Defaults to `S16` | FORMAT |
+| Option   |       | format              | Output format (`F64` ,`F32`, `S32`, `S24`, `S24_3` or `S16`). Defaults to `S16` | FORMAT |
+| Option   |       | dither              | Specify the dither algorithm to use - [`none` , `gpdf` , `tpdf` , `tpdf_hp` ]. Defaults to `tpdf` for formats `S16` , `S24` , `S24_3` and `none` for other formats. | DITHER |
 | Option   |       | mixer               | Mixer to use (`softvol`/`alsa`)               | MIXER       |
 | Option   |       | mixer-name          | `alsa` mixer name e.g `PCM` or `Master`. Defaults to `PCM` | MIXER_NAME  |
 | Option   |       | mixer-card          | `alsa` mixer card, e.g `hw:0` or similar from `aplay -l`. Defaults to `default`  | MIXER_CARD  |
@@ -33,6 +37,7 @@
 |Flag      |       | autoplay| Autoplay similar songs when your music ends | |
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.     |       |
 | Option   |       | proxy              | Use a proxy for resolving the access point. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. |          |
+| Option   |       | ap-port        | Connect to AP with specified port. If no AP with that port are present fallback AP will be used. Available ports are usually 80, 443 and 4070.         | PORT |
 | Option   |       | passthrough        | output raw Ogg data to stdout (needs `pipe` backend)         |            |
 
 # Volume normalisation
