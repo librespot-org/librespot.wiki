@@ -6,7 +6,7 @@
   - [**Options**](Options)
   - [**Audio Backends**](Audio-Backends)
   - [**Devices**](Devices)
-- [**Running in the background**](Running-in-the-background)
+- [**Running as a service**](Running-as-a-service)
 
 **Development**
 - [**Environment**](Development)
