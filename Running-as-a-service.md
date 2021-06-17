@@ -6,7 +6,7 @@ Many distributions use systemd to manage both system services an user services.
 ## Running as a system-wide service
 
 `contrib/systemd.service` can be used an example to write your own service unit file or can be installed as-is into `/usr/lib/systemd/system/`.
-This'll allow running librespot as a system-wide service permanently by
+This will allow running librespot as a system-wide service permanently by
 enabling it:
 
     systemctl enable --now librespot
@@ -19,7 +19,7 @@ can manage this service.
 _Note: This is pending merging of https://github.com/librespot-org/librespot/pull/800_
 
 `contrib/systemd.user.service` can be used an example to write your own service unit file or can be installed as-is into `/usr/lib/systemd/user/`.
-This'll allow running librespot as a user service which can be controlled
+This will allow running librespot as a user service which can be controlled
 without privileges, and is bound to the currently logged in user.
 
     systemctl --user enable --now librespot
