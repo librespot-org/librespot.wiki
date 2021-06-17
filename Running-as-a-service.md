@@ -1,3 +1,40 @@
+# Using systemd
+
+Many distributions use systemd to manage both system services an user services.
+`librespot` can be run as a service using `systemd`.
+
+## Running as a system-wide service
+
+`contrib/systemd.service` should be installed into `/usr/lib/systemd/system/`.
+This'll allow running librespot as a system-wide service permanently by
+enabling it:
+
+    systemctl enable --now librespot
+
+This is the recommended approach for embedded devices. Note that only `root`
+can manage this service.
+
+It is recommended that downstream packagers include this file in distribution
+packages.
+
+## Running as a user service
+
+_Note: This is pending merging of https://github.com/librespot-org/librespot/pull/800_
+
+`contrib/systemd.user.service` should be installed into `/usr/lib/systemd/user/`.
+This'll allow running librespot as a user service which can be controlled
+without privileges, and is bound to the currently logged in user.
+
+    systemctl --user enable --now librespot
+
+This is the recommended approach for desktops and especially for shared devices
+where not all users will have root privileges.
+
+It is recommended that downstream packagers include this file in distribution
+packages.
+
+# Using supervisord
+
 ## Warning! Experimental
 
 Running librespot in the background and on boot can be done rather easily if using linux using [Supervisor](http://supervisord.org/).
