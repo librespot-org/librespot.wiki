@@ -16,7 +16,7 @@ can manage this service.
 
 ## Running as a user service
 
-_Note: This is pending merging of https://github.com/librespot-org/librespot/pull/800_
+_Note: This was merged in [#800](https://github.com/librespot-org/librespot/pull/800) but has not yet been released._
 
 `contrib/systemd.user.service` can be used an example to write your own service unit file or can be installed as-is into `/usr/lib/systemd/user/`.
 This will allow running librespot as a user service which can be controlled
