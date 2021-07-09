@@ -1,1 +1,1 @@
-When developing *librespot*, it is preferable to use Rust [nightly](https://doc.rust-lang.org/1.13.0/book/nightly-rust.html).
+Please refer to [COMPILING.md](https://github.com/librespot-org/librespot/blob/dev/COMPILING.md) and [CONTRIBUTING.md](https://github.com/librespot-org/librespot/blob/dev/CONTRIBUTING.md).
