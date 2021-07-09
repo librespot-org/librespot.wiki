@@ -10,11 +10,11 @@ applications to use Spotify's service, without using the official but
 closed-source libspotify. Additionally, it will provide extra features
 which are not available in the official library.
 
-Note: librespot only works with Spotify Premium
+Note: librespot only works with Spotify Premium. We will not support Spotify Free.
 
 ## Supported Devices
 
-We make an effort to support most platforms where possible, and minimise os-specific dependencies. In general, compining with the `pipe` backend and discovery disabled should work for any system that can run `rustc`, though performance may be lackluster on some cheaper commodity hardware. The lowest spec device that we aim to support is a Raspberry Pi Zero, as it is a widely available and widely used cheap SBC.
+We make an effort to support most platforms where possible, and minimise OS-specific dependencies. In general, compiling with the `pipe` backend and discovery disabled should work for any system that can run `rustc`, though performance may be lackluster on some cheaper commodity hardware. The lowest spec device that we aim to support is a Raspberry Pi Zero, as it is a widely available and widely used cheap SBC.
 
 ## Disclaimer
 Using this code to connect to Spotify's API is probably forbidden by them.
