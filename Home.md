@@ -1,8 +1,4 @@
-Welcome to the librespot wiki!
-
-[![Build Status](https://github.com/librespot-org/librespot/workflows/test/badge.svg)](https://github.com/librespot-org/librespot/actions)
-[![Gitter chat](https://badges.gitter.im/librespot-org/librespot.png)](https://gitter.im/librespot-org/spotify-connect-resources)
-[![Crates.io](https://img.shields.io/crates/v/librespot.svg)](https://crates.io/crates/librespot)
+Welcome to the librespot wiki! Don't forget to read [README.md](https://github.com/librespot-org/librespot/blob/dev/README.md) first. This wiki builds on the basics documented there.
 
 # librespot
 *librespot* is an open source client library for Spotify. It enables
