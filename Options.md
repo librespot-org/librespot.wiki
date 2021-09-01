@@ -21,10 +21,10 @@
 | Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the `rodio`/`portaudio`/`alsa` backends) | NAME |
 | Option   |       | format              | Output format: `F64`, `F32`, `S32`, `S24`, `S24_3`, `S16`. Defaults to `S16`. | FORMAT |
 | Option   |       | dither              | Dither algorithm: `none`, `gpdf`, `tpdf`, `tpdf_hp`. Defaults to `tpdf` for formats `S16` , `S24` , `S24_3` and `none` for other formats. | TYPE |
-| Option   |       | mixer               | Mixer to use: `softvol`, `alsa`. Defaults to `softvol`.        | MIXER       |
-| Option   |       | mixer-name          | `alsa` mixer control e.g `PCM` or `Master`. Defaults to `PCM`. | MIXER_NAME |
-| Option   |       | mixer-card          | `alsa` mixer card, e.g `hw:0` or similar from `aplay -l`. Defaults to DEVICE if specified, `default` otherwise. | MIXER_CARD |
-| Option   |       | mixer-index         | `alsa` mixer index, Index of the cards mixer. Defaults to 0. | MIXER_INDEX |
+| Option   | m     | mixer               | Mixer to use: `softvol`, `alsa`. Defaults to `softvol`.        | MIXER       |
+| Option   |       | alsa-mixer-control  | `alsa` mixer control e.g `PCM` or `Master`. Defaults to `PCM`. | NAME        |
+| Option   |       | alsa-mixer-device   | `alsa` mixer device, e.g `hw:0` or similar from `aplay -l`. Defaults to `--device` if specified, `default` otherwise. | DEVICE |
+| Option   |       | alsa-mixer-index    | `alsa` mixer index, Index of the cards mixer. Defaults to 0.   | NUMBER      |
 | Option   |       | initial-volume      | Initial volume in % from 0-100. Default for softvol: `50`. For the Alsa mixer: the current volume. | VOLUME |
 | Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use from 1-65535. Ports <= 1024 may require root privileges. | PORT |
 | Flag     |       | enable-volume-normalisation | Enables volume normalisation for librespot |          |
