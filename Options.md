@@ -53,7 +53,7 @@ This is the only limiter available in `librespot` up to 0.1.6.
 ### Dynamic
 (as of `librespot` 0.2.0) 
 
-Again the volume is increased or decreased as per the average ReplayGain of that track or its album. However, if this now results in peaks over the threshold (-1 dBFS by default), the gain is dynamically reduced for the duration of that peak, then recovered to the original target gain. This length of the attack and release for this reduction and recovery from zero to full effect by default mimic the Spotify client, and are configurable.
+Again the volume is increased or decreased as per the average ReplayGain of that track or its album. However, if this now results in peaks over the threshold (-2 dBFS by default), the gain is dynamically reduced for the duration of that peak, then recovered to the original target gain. This length of the attack and release for this reduction and recovery from zero to full effect by default mimic the Spotify client, and are configurable.
 
 During the attack and release period, the rate of change from zero to full effect (the "knee") has a configurable steepness. By default this is 1.0, which means a linear slope. Values above 1.0 yield softer knees with a more gentle start and end but steeper rate of change mid-way. Values below 1.0 start and stop more sharply, and are flatter in between. Values of 0.0 and below first give an impulse response, then invert the limiter, and should not be used.
 
@@ -61,15 +61,15 @@ The equivalent `librespot` options to match the volume normalisation settings in
   
 **Loud**
 
-`--enable-volume-normalisation --normalisation-pregain 6`
+`--enable-volume-normalisation --normalisation-pregain 3`
 
 **Normal (Default)**
 
-`--enable-volume-normalisation --normalisation-pregain 3`
+`--enable-volume-normalisation --normalisation-pregain 0`
 
 **Quiet**
 
-`--enable-volume-normalisation --normalisation-pregain -5`
+`--enable-volume-normalisation --normalisation-pregain -9`
 
 ## Output format
 
@@ -95,7 +95,7 @@ For the purists, you can use `--mixer softvol --volume-ctrl fixed --initial-volu
 
 As of librespot 0.3.0, the cubic volume control is available on both the `softvol` and `alsa` mixers (before 0.3.0, only on `alsa`). Cubic is like log, but has a bit more fine-grained control in the upper volume range. The specifics are documented [here](https://www.robotplanet.dk/audio/audio_gui_design/).
 
-Librespot 0.3.0 also fixed the way `alsa` handles `linear` and `log` volume controls. Before 0.3.0, you have to set `--volume-ctrl linear` to get a log control; you can't get a true linear control and doing `--volume-ctrl log` doesn't work correctly. This has since been fixed.
+Librespot 0.3.0 also fixed the way `alsa` handles `linear` and `log` volume controls. Before 0.3.0, you have to set `--volume-ctrl linear` to get a log control; you can't get a true linear control and doing `--volume-ctrl log` doesn't work correctly. This is no longer the case.
 
 ## Dithering
 (as of `librespot` 0.3.0) 
