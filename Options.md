@@ -93,9 +93,11 @@ For the purists, you can use `--mixer softvol --volume-ctrl fixed --initial-volu
 
 ## Volume control
 
-As of librespot 0.3.0, the cubic volume control is available on both the `softvol` and `alsa` mixers (before 0.3.0, only on `alsa`). Cubic is like log, but has a bit more fine-grained control in the upper volume range. The specifics are documented [here](https://www.robotplanet.dk/audio/audio_gui_design/).
+As of `librespot` 0.3.0, the cubic volume control is available on both the `softvol` and `alsa` mixers (before 0.3.0, only on `alsa`). Cubic is like log, but has a bit more fine-grained control in the upper volume range. The specifics are documented [here](https://www.robotplanet.dk/audio/audio_gui_design/).
 
-Librespot 0.3.0 also fixed the way `alsa` handles `linear` and `log` volume controls. Before 0.3.0, you have to set `--volume-ctrl linear` to get a log control; you can't get a true linear control and doing `--volume-ctrl log` doesn't work correctly. This is no longer the case.
+`Librespot` 0.3.0 also fixed the way `--mixer alsa` handles `linear` and `log` volume controls. Before 0.3.0, you have to set `--volume-ctrl linear` to get a log control; you can't get a true linear control and doing `--volume-ctrl log` doesn't work correctly. This is no longer the case from 0.3.0 onwards.
+
+Note that just setting `--backend alsa` still uses `librespot` `softvol`. You also need to set `--mixer alsa` if you want to have volume control done by Alsa or in hardware. Note that `softvol` is recommended unless you have specific requirements. As of `librespot` 0.3.0, `softvol` works in 64-bit floating point which is better than most hardware implementations, even if you have a 32-bit DAC.
 
 ## Dithering
 (as of `librespot` 0.3.0) 
