@@ -78,7 +78,7 @@ The equivalent `librespot` options to match the volume normalisation settings in
 
 ## Output format
 
-`librespot` outputs 16-bit by default, but can be configured to output 32-bit floating point (`F32`), 32-bit integer (`S32`), 24-bit PCM in a 32-bit word (`S24`) or 24-bit integer packed as three bytes (`S24_3`). Software volume control and normalisation is done *before* sample conversion, so that there is no loss of dynamic range.
+`librespot` outputs 16-bit by default, but can be configured to output 64-bit floating point (`F64`), 32-bit floating point (`F32`), 32-bit integer (`S32`), 24-bit PCM in a 32-bit word (`S24`) or 24-bit integer packed as three bytes (`S24_3`). Software volume control and normalisation is done *before* sample conversion, so that there is no loss of dynamic range.
 
 ## Mixer
 
