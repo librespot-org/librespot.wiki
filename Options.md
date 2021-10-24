@@ -17,8 +17,8 @@
 | Option   |       | proxy               | Use a proxy for HTTP requests. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. | URL |
 | Option   |       | ap-port             | Connect to an AP with a specified port. If no AP with that port is present a fallback AP will be used. Available ports are usually `80`, `443` and `4070`. | PORT |
 | Flag     |       | disable-discovery   | Disable zeroconf discovery mode.                          |             |
-| Option   |       | backend             | Audio backend to use. Use '?' to list options   | NAME       |
-| Option   |       | device              | Audio device to use. Use '?' to list options if using alsa, portaudio or rodio. Defaults to the backend's default. | NAME |
+| Option   |       | backend             | Audio backend to use. Use `?` to list options   | NAME       |
+| Option   |       | device              | Audio device to use. Use `?` to list options if using `alsa`, `portaudio` or `rodio`. Defaults to the backend's default. | NAME |
 | Option   |       | format              | Output format: `F64`, `F32`, `S32`, `S24`, `S24_3`, `S16`. Defaults to `S16`. | FORMAT |
 | Option   |       | dither              | Dither algorithm: `none`, `gpdf`, `tpdf`, `tpdf_hp`. Defaults to `tpdf` for formats `S16`, `S24`, `S24_3` and `none` for other formats. | TYPE |
 | Option   | m     | mixer               | Mixer to use: `softvol`, `alsa`. Defaults to `softvol`.        | MIXER       |
