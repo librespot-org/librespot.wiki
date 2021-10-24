@@ -2,44 +2,44 @@
 |----------|-------|---------------------|-------------------------------------------------|-------------|
 | Option   | h     | help                | Print a list of options and flags.              |             |
 | Option   | c     | cache               | Path to a directory where files will be cached. | PATH        |
-| Option   |       | system-cache        | Path to a directory where system files (credentials, volume) will be cached. Can be different from cache option value. | PATH |
-| Option   |       | cache-size-limit    | Limits the size of the cache for audio files. It's possible to use suffixes like K, M or G. | SIZE |
+| Option   |       | system-cache        | Path to a directory where system files (credentials, volume) will be cached. May be different from the cache option value. | PATH |
+| Option   |       | cache-size-limit    | Limits the size of the cache for audio files. It's possible to use suffixes like `K`, `M` or `G`. | SIZE |
 | Flag     |       | disable-audio-cache | Disable caching of the audio data.              |             |
-| Option   | n     | name                | Device name                                     | NAME        |
-| Option   |       | device-type         | The displayed device type in Spotify clients: `unknown`, `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), `audiodongle`. Defaults to `speaker`. | TYPE |
+| Option   | n     | name                | Device name.                                     | NAME        |
+| Option   |       | device-type         | Displayed device type: `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), `audiodongle`, `gameconsole`, `castaudio`, `castvideo`, `automobile`, `smartwatch`, `chromebook`, `carthing`, `homething`. Defaults to `speaker`. | TYPE |
 | Option   | b     | bitrate             | Bitrate (kbps): `96`, `160`, `320`. Defaults to `160`.  | BITRATE     |
 | Option   |       | onevent             | The path to a script that gets run when one of librespot's events is triggered. | PROGRAM |
-| Flag     |       | emit-sink-events    | Run program set by `onevent` before sink is opened and after it is closed. | |
+| Flag     |       | emit-sink-events    | Run PROGRAM set by `--onevent` before sink is opened and after it is closed. | |
 | Option   | V     | version             | Display librespot version string.               |             |
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
 | Option   | u     | username            | Username to sign in with.                       | USERNAME    |
-| Option   | p     | password            | Password                                        | PASSWORD    |
+| Option   | p     | password            | Password used to sign in with.                                        | PASSWORD    |
 | Option   |       | proxy               | Use a proxy for HTTP requests. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. | URL |
-| Option   |       | ap-port             | Connect to AP with specified port. If no AP with that port are present fallback AP will be used. Available ports are usually 80, 443 and 4070. | PORT |
-| Flag     |       | disable-discovery   | Disable discovery mode                          |             |
-| Option   |       | backend             | Audio backend to use. Use '?' to list options   | NAME.       |
-| Option   |       | device              | Audio device to use. Use '?' to list options  (Only with the `rodio`/`portaudio`/`alsa` backends) | NAME |
+| Option   |       | ap-port             | Connect to an AP with a specified port. If no AP with that port is present a fallback AP will be used. Available ports are usually `80`, `443` and `4070`. | PORT |
+| Flag     |       | disable-discovery   | Disable zeroconf discovery mode.                          |             |
+| Option   |       | backend             | Audio backend to use. Use '?' to list options   | NAME       |
+| Option   |       | device              | Audio device to use. Use '?' to list options if using alsa, portaudio or rodio. Defaults to the backend's default. | NAME |
 | Option   |       | format              | Output format: `F64`, `F32`, `S32`, `S24`, `S24_3`, `S16`. Defaults to `S16`. | FORMAT |
-| Option   |       | dither              | Dither algorithm: `none`, `gpdf`, `tpdf`, `tpdf_hp`. Defaults to `tpdf` for formats `S16` , `S24` , `S24_3` and `none` for other formats. | TYPE |
+| Option   |       | dither              | Dither algorithm: `none`, `gpdf`, `tpdf`, `tpdf_hp`. Defaults to `tpdf` for formats `S16`, `S24`, `S24_3` and `none` for other formats. | TYPE |
 | Option   | m     | mixer               | Mixer to use: `softvol`, `alsa`. Defaults to `softvol`.        | MIXER       |
-| Option   |       | alsa-mixer-control  | `alsa` mixer control e.g `PCM` or `Master`. Defaults to `PCM`. | NAME        |
+| Option   |       | alsa-mixer-control  | `alsa` mixer control, e.g. `PCM`, `Master` or similar. Defaults to `PCM`. | NAME        |
 | Option   |       | alsa-mixer-device   | `alsa` mixer device, e.g `hw:0` or similar from `aplay -l`. Defaults to `--device` if specified, `default` otherwise. | DEVICE |
 | Option   |       | alsa-mixer-index    | `alsa` mixer index, Index of the cards mixer. Defaults to 0.   | NUMBER      |
-| Option   |       | initial-volume      | Initial volume in % from 0-100. Default for softvol: `50`. For the Alsa mixer: the current volume. | VOLUME |
-| Option   |       | zeroconf-port      | The port that the HTTP server advertised on zeroconf will use from 1-65535. Ports <= 1024 may require root privileges. | PORT |
+| Option   |       | initial-volume      | Initial volume in % from 0-100. Default for softvol: `50`. For the `alsa` mixer: the current volume. | VOLUME |
+| Option   |       | zeroconf-port      | The port the internal server advertises over zeroconf: `1`-`65535`. Ports <= `1024` may require root privileges. | PORT |
 | Flag     |       | enable-volume-normalisation | Enables volume normalisation for librespot |          |
 | Option   |       | normalisation-method | Specify the normalisation method to use: `basic`, `dynamic`. Defaults to `dynamic`. | METHOD |
-| Option   |       | normalisation-gain-type | Specify the normalisation gain type to use: `track`, `album`. Defaults to `album`. | TYPE |
-| Option   |       | normalisation-pregain | Pregain (dB) applied by the normalisation. Defaults to 0. | PREGAIN   |
-| Option   |       | normalisation-threshold | Threshold (dBFS) to prevent clipping. Defaults to -1.0. | THRESHOLD |
-| Option   |       | normalisation-attack | Attack time (ms) in which the dynamic limiter is reducing gain. Defaults to 5. | TIME |
-| Option   |       | normalisation-release | Release or decay time (ms) in which the dynamic limiter is restoring gain. Defaults to 100. | TIME |
-| Option   |       | normalisation-knee | Knee steepness of the dynamic limiter. Default is 1.0. | KNEE |
+| Option   |       | normalisation-gain-type | Specify the normalisation gain type to use: `track`, `album`, `auto`. Defaults to `auto`. | TYPE |
+| Option   |       | normalisation-pregain | Pregain (dB) applied by the normalisation. Defaults to `0`. | PREGAIN   |
+| Option   |       | normalisation-threshold | Threshold (dBFS) to prevent clipping. Defaults to `-1.0`. | THRESHOLD |
+| Option   |       | normalisation-attack | Attack time (ms) in which the dynamic limiter is reducing gain. Defaults to `5`. | TIME |
+| Option   |       | normalisation-release | Release or decay time (ms) in which the dynamic limiter is restoring gain. Defaults to `100`. | TIME |
+| Option   |       | normalisation-knee | Knee steepness of the dynamic limiter. Default is `1.0`. | KNEE |
 | Option   |       | volume-ctrl        | Volume control type `cubic`, `fixed`, `linear`, `log`. Defaults to `log`. | VOLUME_CTRL |
-| Option   |       | volume-range       | Range of the volume control (dB). Default for softvol: 60. For the Alsa mixer: what the control supports. |
+| Option   |       | volume-range       | Range of the volume control (dB). Default for softvol: `60`. For the `alsa` mixer: what the control supports. |
 |Flag      |       | autoplay| Autoplay similar songs when your music ends. | |
 |Flag      |       | disable-gapless| Disables gapless playback by forcing the sink to close between tracks. | |
-| Flag   |       | passthrough        | Pass raw stream to output, only works for pipe and subprocess backends.         |            |
+| Flag   |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |            |
 
 ## Volume normalisation
 
