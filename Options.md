@@ -36,7 +36,7 @@
 | Option   |       | normalisation-release | Release or decay time (ms) in which the dynamic limiter is restoring gain. Defaults to `100`. | TIME |
 | Option   |       | normalisation-knee | Knee steepness of the dynamic limiter. Default is `1.0`. | KNEE |
 | Option   |       | volume-ctrl        | Volume control type `cubic`, `fixed`, `linear`, `log`. Defaults to `log`. | VOLUME_CTRL |
-| Option   |       | volume-range       | Range of the volume control (dB). Default for softvol: `60`. For the `alsa` mixer: what the control supports. |
+| Option   |       | volume-range       | Range of the volume control (dB). Default for softvol: `60`. For the `alsa` mixer: what the control supports. | RANGE |
 |Flag      |       | autoplay| Autoplay similar songs when your music ends. | |
 |Flag      |       | disable-gapless| Disables gapless playback by forcing the sink to close between tracks. | |
 | Flag   |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |            |
