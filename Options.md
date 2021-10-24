@@ -12,7 +12,7 @@
 | Flag     |       | emit-sink-events    | Run PROGRAM set by `--onevent` before sink is opened and after it is closed. | |
 | Option   | V     | version             | Display librespot version string.               |             |
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
-| Option   | u     | username            | Username to sign in with.                       | USERNAME    |
+| Option   | u     | username            | Username used to sign in with.                       | USERNAME    |
 | Option   | p     | password            | Password used to sign in with.                                        | PASSWORD    |
 | Option   |       | proxy               | Use a proxy for HTTP requests. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. | URL |
 | Option   |       | ap-port             | Connect to an AP with a specified port. If no AP with that port is present a fallback AP will be used. Available ports are usually `80`, `443` and `4070`. | PORT |
