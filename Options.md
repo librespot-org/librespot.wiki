@@ -41,6 +41,14 @@
 |Flag      |       | disable-gapless| Disables gapless playback by forcing the sink to close between tracks. | |
 | Flag   |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |            |
 
+## Deprecated Options
+
+| Deprecated | Replacement |
+|------------|-------------|
+| mixer-card | alsa-mixer-device |
+| mixer-index | alsa-mixer-index |
+| mixer-name | alsa-mixer-control |
+
 ## Volume normalisation
 
 `librespot` supports ReplayGain volume normalisation, with the ReplayGain values provided by Spotify in the Ogg streams. There are two types of volume normalisation methods available:
