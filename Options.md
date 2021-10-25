@@ -37,23 +37,24 @@
 | Option   |       | normalisation-knee | Knee steepness of the dynamic limiter. Default is `1.0`. | KNEE |
 | Option   |       | volume-ctrl        | Volume control type `cubic`, `fixed`, `linear`, `log`. Defaults to `log`. | VOLUME_CTRL |
 | Option   |       | volume-range       | Range of the volume control (dB). Default for softvol: `60`. For the `alsa` mixer: what the control supports. | RANGE |
-|Flag      |       | autoplay| Autoplay similar songs when your music ends. | |
-|Flag      |       | disable-gapless| Disables gapless playback by forcing the sink to close between tracks. | |
-| Flag   |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |            |
+| Flag     |       | autoplay           | Autoplay similar songs when your music ends. | |
+| Flag     |       | disable-gapless    | Disables gapless playback by forcing the sink to close between tracks. | |
+| Flag     |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |            |
 
 ## Deprecated Options
 
-| Deprecated | Replacement |
-|------------|-------------|
-| mixer-card | alsa-mixer-device |
-| mixer-index | alsa-mixer-index |
-| mixer-name | alsa-mixer-control |
+| Deprecated  | Replacement        |
+|-------------|--------------------|
+| mixer-card  | alsa-mixer-device  |
+| mixer-index | alsa-mixer-index   |
+| mixer-name  | alsa-mixer-control |
 
 ## Volume normalisation
 
 `librespot` supports ReplayGain volume normalisation, with the ReplayGain values provided by Spotify in the Ogg streams. There are two types of volume normalisation methods available:
 
 ### Dynamic
+
 The volume is increased or decreased as per the average ReplayGain of that track or its album. However, if this now results in peaks over the threshold, the gain is dynamically reduced for the duration of that peak, then recovered to the original target gain. This length of the attack and release for this reduction and recovery from zero to full effect by default mimic the Spotify client, and are configurable.
 
 During the attack and release period, the rate of change from zero to full effect (the "knee") has a configurable steepness. By default this is 1.0, which means a linear slope. Values above 1.0 yield softer knees with a more gentle start and end but steeper rate of change mid-way. Values below 1.0 start and stop more sharply, and are flatter in between. Values of 0.0 and below first give an impulse response, then invert the limiter, and should not be used.
@@ -88,9 +89,9 @@ By default, volume control will be done using the software volume mixer.
 
 There may be other valid reasons to use the `alsa` mixer, however:
 
-* Keeping the current playback volume instead of overwriting it with `initial-volume` (this is especially useful when you are switching back and forth librespot and other audio renderers).
+* Keeping the current playback volume instead of overwriting it with `initial-volume` (this is especially useful when you are switching back and forth `librespot` and other audio renderers).
 
-* Latching off the mute / unmute switch; librespot will toggle mute on hardware devices that support it when volume is dialed back to 0.
+* Latching off the mute / unmute switch; `librespot` will toggle mute on hardware devices that support it when volume is dialed back to 0.
 
 For the purists, you can use `--mixer softvol --volume-ctrl fixed --initial-volume 100` to completely bypass volume control.
 
@@ -108,4 +109,4 @@ Note that just setting `--backend alsa` still uses `librespot` `softvol`. You al
 
 * Advanced users who know that they have a DAC without noise shaping have a third option: high-passed dithering, which is like triangular dithering except that it moves dithering noise up in frequency where it is less audible. Note: 99% of DACs are of delta-sigma design with noise shaping, so unless you have a multibit / R2R DAC, or otherwise know what you are doing, this is not for you.
 
-* Don't dither or shape noise on `S32`, `F32`, or `F32`. On `F32` and `F64` it's not supported anyway (there are no integer conversions and so no rounding errors) and on S32 the noise level is so far down that it is simply inaudible even after volume normalisation and control.
+* Don't dither or shape noise on `S32`, `F32`, or `F64`. On `F32` and `F64` it's not supported anyway (there are no integer conversions and so no rounding errors) and on `S32` the noise level is so far down that it is simply inaudible even after volume normalisation and control.
