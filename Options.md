@@ -31,7 +31,7 @@
 | Option   |       | normalisation-method | Specify the normalisation method to use: `basic`, `dynamic`. Defaults to `dynamic`. | METHOD |
 | Option   |       | normalisation-gain-type | Specify the normalisation gain type to use: `track`, `album`, `auto`. Defaults to `auto`. | TYPE |
 | Option   |       | normalisation-pregain | Pregain (dB) applied by the normalisation. Defaults to `0`. | PREGAIN   |
-| Option   |       | normalisation-threshold | Threshold (dBFS) to prevent clipping. Defaults to `-1.0`. | THRESHOLD |
+| Option   |       | normalisation-threshold | Threshold (dBFS) to prevent clipping. Defaults to `-2.0`. | THRESHOLD |
 | Option   |       | normalisation-attack | Attack time (ms) in which the dynamic limiter is reducing gain. Defaults to `5`. | TIME |
 | Option   |       | normalisation-release | Release or decay time (ms) in which the dynamic limiter is restoring gain. Defaults to `100`. | TIME |
 | Option   |       | normalisation-knee | Knee steepness of the dynamic limiter. Default is `1.0`. | KNEE |
