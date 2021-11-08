@@ -10,7 +10,7 @@ Note: librespot only works with Spotify Premium. We will not support Spotify Fre
 
 ## Supported Devices
 
-We make an effort to support most platforms where possible, and minimise OS-specific dependencies. In general, compiling with the `pipe` backend and discovery disabled should work for any system that can run `rustc`, though performance may be lackluster on some cheaper commodity hardware. The lowest spec device that we aim to support is a Raspberry Pi Zero, as it is a widely available and widely used cheap SBC.
+We make an effort to support most platforms where possible, and minimise OS-specific dependencies. In general, compiling with the `pipe` backend and discovery disabled should work for any system that can run `rustc`, though performance may be lackluster on some cheaper commodity hardware. The lowest spec device that we aim to support is a Raspberry Pi Zero (v1.3/W/WH), as it is a widely available, widely used, inexpensive SBC.
 
 ## Disclaimer
 Using this code to connect to Spotify's API is probably forbidden by them.
