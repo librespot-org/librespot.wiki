@@ -45,9 +45,9 @@
 
 Option or Flags marked with `*unreleased` are as of yet not a part of a `librespot` release and exist only in builds of the development (`dev`) branch. To see the Options and Flags available for your version run `librespot -h`.    
 
-## Deprecated Options
+## Removed Options
 
-| Deprecated  | Replacement        |
+| Removed     | Replacement        |
 |-------------|--------------------|
 | mixer-card  | alsa-mixer-device  |
 | mixer-index | alsa-mixer-index   |
