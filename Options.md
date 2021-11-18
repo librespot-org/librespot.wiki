@@ -6,6 +6,7 @@
 | Option   |       | cache-size-limit    | Limits the size of the cache for audio files. It's possible to use suffixes like `K`, `M` or `G`. | SIZE |
 | Flag     |       | disable-audio-cache | Disable caching of the audio data.              |             |
 | Flag     |       | disable-credential-cache | Disable caching of credentials.            |             |
+| Flag     | q     | quiet                    | Only log warning and error messages.       |             |
 | Option   | n     | name                | Device name.                                     | NAME        |
 | Option   |       | device-type         | Displayed device type: `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), `audiodongle`, `gameconsole`, `castaudio`, `castvideo`, `automobile`, `smartwatch`, `chromebook`, `carthing`, `homething`. Defaults to `speaker`. | TYPE |
 | Option   | b     | bitrate             | Bitrate (kbps): `96`, `160`, `320`. Defaults to `160`.  | BITRATE     |
