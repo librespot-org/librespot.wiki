@@ -6,6 +6,7 @@
   - [**Options**](Options)
   - [**Audio Backends**](Audio-Backends)
   - [**Devices**](Devices)
+  - [**Behind web proxy**](Behind-web-proxy)
 - [**Running as a service**](Running-as-a-service)
 
 **Development**
