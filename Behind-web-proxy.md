@@ -66,6 +66,6 @@ Often squid configuration examples with something like the following acl can be 
 This doesn't work with `librespot` because the communication between Spotify and `librespot` isn't based on standard web protocols. The acl needs to be removed or `librespot` needs to be whitelisted from it.
 
 ## Forwarding header
-The access point resolver `http://apresolve.spotify.com` doesn't accept connections with an `X-Forwarded-For` header which has the content `undefined`. This is the case when `forwarded_for off` is set in `squid.conf`. The default in Squid is `forwarded_for on` which will append the client's original IP address in the request. The access point resolver will accept such requests, but if this isn't desired, the complete header can be removed with `forwarded_for delete` as in the configuration example above.
+The access point resolver `http://apresolve.spotify.com` doesn't accept connections with an `X-Forwarded-For` header which doesn't contain a valid IP address (such as `unknown`). This is the case when `forwarded_for off` is set in `squid.conf`. The default in Squid is `forwarded_for on` which will append the client's original IP address in the request. The access point resolver will accept such requests, but if this isn't desired, the complete header can be removed with `forwarded_for delete` as in the configuration example above.
 
 Further details can be found in the [Squid documentation](http://www.squid-cache.org/Doc/config/forwarded_for/).
