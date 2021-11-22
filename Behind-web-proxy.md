@@ -5,6 +5,8 @@ The two relevant switches are `--proxy` and `--ap-port` to enforce connecting to
 
 `librespot --name DEVICENAME --proxy http://WEBPROXY:PORT --ap-port 443`
 
+`--ap-port` can also be used without a proxy. In this case `librespot` will only resolve access points with that specified port.
+
 # Squid configuration
 This is a minimal squid.conf configuration example without any traffic filtering, broadly based on the [Calomel HowTo](https://calomel.org/squid.html):
 
