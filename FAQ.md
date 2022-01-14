@@ -2,9 +2,15 @@
 
 ## I have a volume knob on my amplifier. How do I disable software volume?
 
-To completely disable software volume, leaving samples untouched, start ``librespot`` with these parameters:
+To completely disable software volume control, start ``librespot`` with these parameters:
 
 ``--mixer softvol --volume-ctrl fixed --initial-volume 100``
+
+## How to leave all samples untouched?
+
+If you want to leave all samples completely untouched, and are in any format other than `F64`, `F32` or `S32`, then also disable dithering:
+
+``--mixer softvol --volume-ctrl fixed --initial-volume 100 --dither none``
 
 ## I am trying to use directly ``alsa``'s ``hw:x,y``, but librespot crashes with alsa error: PCM open failed.
 
