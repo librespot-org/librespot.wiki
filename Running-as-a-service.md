@@ -17,7 +17,7 @@ can manage this service.
 ## Running as a user service
 (as of librespot 0.3.0)
 
-`contrib/systemd.user.service` can be used an example to write your own service unit file or can be installed as-is into `/usr/lib/systemd/user/`.
+`contrib/librespot.user.service` can be used an example to write your own service unit file or can be installed as-is into `/usr/lib/systemd/user/`.
 This will allow running librespot as a user service which can be controlled
 without privileges, and is bound to the currently logged in user.
 
