@@ -40,14 +40,14 @@ On Windows, you can configure your build toolchain using one of two approaches: 
 
 For MinGW64, you should do the following things:
 
-* Install MSYS2 from [here](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip).
+* Install MSYS2 from [here](https://www.msys2.org/).
 * Install Rust within MSYS's environment (bash) using `pacman -S mingw-w64-x86_64-rust`.
 * Install GStreamer and dependencies within MSYS using `pacman -S mingw-w64-x86_64-gst-plugins-base mingw-w64-x86_64-gst-plugins-good mingw-w64-x86_64-gst-plugins-bad mingw-w64-x86_64-gst-plugins-ugly mingw-w64-x86_64-gstreamer mingw-w64-x86_64-gcc`
 * Build librespot normally using `cargo`.
 * Copy the librespot.exe binary into the `bin` directory where all your MinGW DLLs are. You may have to copy some DLLs as well.
 * If librespot.exe crashes or fails to launch due to missing DLLs, you can always copy them from wherever they are in the MinGW/MSYS folder structure into the same directory as librespot.
 
-It is also possible to use third-party GStreamer builds in many cases, because Windows doesn't care whether compiled .DLL files were built with MinGW or Visual C++. There are official GStreamer binaries for Windows available [here](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip) and you can drop the DLLs into the same directory as your librespot.exe to have it pick them up.
+It is also possible to use third-party GStreamer builds in many cases, because Windows doesn't care whether compiled .DLL files were built with MinGW or Visual C++. There are official GStreamer binaries for Windows available [here](https://gstreamer.freedesktop.org/data/pkg/windows/) and you can drop the DLLs into the same directory as your librespot.exe to have it pick them up.
 
 As a final option, in case commonly available builds don't have the plugins you're looking for, you can build GStreamer from source. By far, the easiest way to build GStreamer from source on Windows is using MSYS2.
 
