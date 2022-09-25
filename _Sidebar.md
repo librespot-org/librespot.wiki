@@ -4,6 +4,7 @@
 - [**Compiling**](Compiling)
 - [**Usage**](Usage)
   - [**Options**](Options)
+  - [**Events**](Events)
   - [**Audio Backends**](Audio-Backends)
   - [**Devices**](Devices)
   - [**Behind web proxy**](Behind-web-proxy)
