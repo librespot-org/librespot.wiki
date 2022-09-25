@@ -246,4 +246,4 @@ Blocking Events and behavior have not changed and are identical to that of **Rel
 
 An example non-blocking Event Python script can be found [Here](https://github.com/librespot-org/librespot/blob/dev/contrib/event_handler_example.py).
 
-Refer to the above **Released - `master`** example for Blocking Events.
+Refer to the above [**Released - `master`** Example](https://github.com/librespot-org/librespot/wiki/Events#example) for Blocking Events.
