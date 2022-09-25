@@ -148,8 +148,8 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 |--------------|----------------------|--------------------------------------------------------------------|
 | PLAYER_EVENT | `track_changed`      | Name of the Event                                                  |
 | ITEM_TYPE    | `Track` / `Episode`  | Track or Episode                                                   |
-| TRACK_ID     | Spotify Track ID     | ID of the Track                                                   |
-| URI          | URI                  | URI of the Track                                                    |
+| TRACK_ID     | Spotify Track ID     | ID of the Track                                                    |
+| URI          | URI                  | URI of the Track                                                   |
 | NAME         | Name                 | Name of the Track                                                  |
 | DURATION_MS  | Milliseconds         | Duration in ms                                                     |
 | IS_EXPLICIT  | True/False           | If the Track is Explicit                                           |
