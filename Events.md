@@ -147,7 +147,7 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 | Key          | Value                | Description                                                        |
 |--------------|----------------------|--------------------------------------------------------------------|
 | PLAYER_EVENT | `track_changed`      | Name of the Event                                                  |
-| ITEM_TYPE    | `Track` or `Episode` | Track or Episode                                                   |
+| ITEM_TYPE    | `Track` / `Episode`  | Track or Episode                                                   |
 | TRACK_ID     | Uri                  | Uri of the Track                                                   |
 | URI          | Spotify Track ID     | ID of the Track                                                    |
 | NAME         | Name                 | Name of the Track                                                  |
@@ -176,11 +176,11 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 **Session Connected / Session Disconnected**
 
 *These Events all share common fields, just `PLAYER_EVENT` is different.*
-| Key           | Value                                         | Description                                         |
-|---------------|-----------------------------------------------|-----------------------------------------------------|
-| PLAYER_EVENT  | `session_connected` or `session_disconnected` | Name of the Event                                   |
-| USER_NAME     | User Name                                     | Session User Name (really an ID not a display name) |
-| CONNECTION_ID | Connection ID                                 | Session Connection ID                               |
+| Key           | Value                                        | Description                                         |
+|---------------|----------------------------------------------|-----------------------------------------------------|
+| PLAYER_EVENT  | `session_connected` / `session_disconnected` | Name of the Event                                   |
+| USER_NAME     | User Name                                    | Session User Name (really an ID not a display name) |
+| CONNECTION_ID | Connection ID                                | Session Connection ID                               |
 
 **Session Client Changed**
 | Key               | Value                    | Description              |
