@@ -143,7 +143,7 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 
 Fired when a user connects to / disconnects from `librespot`.
 
-Session Connected events will be followed immediately by Client Changed, Volume Changed, Auto Play Changed, Filter Explicit Content, Shuffle Changed, and Repeat Changed events so that event consumers will have the initial state of session.
+Session Connected events will be followed immediately by Client Changed, Volume Changed, Auto Play Changed, Filter Explicit Content, Shuffle Changed, and Repeat Changed events so that event consumers will have the initial state of the session.
 
 *These Events all share common fields, just `PLAYER_EVENT` is different.*
 | Key           | Value                                        | Description                                         |
