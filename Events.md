@@ -164,6 +164,51 @@ Fired when the Client changes or immediately after a Session Connected event.
 | CLIENT_BRAND_NAME | Client Brand Name        | Brand Name of the Client |
 | CLIENT_MODEL_NAME | Client Model Name        | Model Name of the Client |
 
+#### Volume Changed
+
+Fired when the Volume changes or immediately after a Session Connected event.
+
+| Key          | Value            | Description       |
+|--------------|------------------|-------------------|
+| PLAYER_EVENT | `volume_changed` | Name of the Event |
+| VOLUME       | volume           | Volume 0 - 65535  |
+
+#### Shuffle Changed
+
+Fired when the Shuffle toggle is flipped or immediately after a Session Connected event.
+
+| Key          | Value                | Description                   |
+|--------------|----------------------|-------------------------------|
+| PLAYER_EVENT | `shuffle_changed`    | Name of the Event             |
+| SHUFFLE      | True/False           | State of the Shuffle toggle   |
+
+#### Repeat Changed
+
+Fired when the Repeat toggle is flipped or immediately after a Session Connected event.
+
+| Key          | Value            | Description                |
+|--------------|------------------|----------------------------|
+| PLAYER_EVENT | `repeat_changed` | Name of the Event          |
+| REPEAT       | True/False       | State of the Repeat toggle |
+
+#### Auto Play Changed
+
+Fired when the Auto Play toggle is flipped or immediately after a Session Connected event.
+
+| Key          | Value               | Description                   |
+|--------------|---------------------|-------------------------------|
+| PLAYER_EVENT | `auto_play_changed` | Name of the Event             |
+| AUTO_PLAY    | True/False          | State of the Auto Play toggle |
+
+#### Filter Explicit Content Changed
+
+Fired when the Filter Explicit Content toggle is flipped or immediately after a Session Connected event.
+
+| Key          | Value                             | Description                                 |
+|--------------|-----------------------------------|---------------------------------------------|
+| PLAYER_EVENT | `filter_explicit_content_changed` | Name of the Event                           |
+| FILTER       | True/False                        | State of the Filter Explicit Content toggle |
+
 #### Track Changed
 
 Fired when the Track changes.
@@ -227,51 +272,6 @@ End of Track is fired at the end of a Track.
 |--------------|----------------------------------------------------------------------------------------|-------------------|
 | PLAYER_EVENT | `unavailable` / `end_of_track` / `preload_next` / `preloading` / `loading` / `stopped` | Name of the Event |
 | TRACK_ID     | Spotify Track ID                                                                       | ID of the Track   |
-
-#### Volume Changed
-
-Fired when the Volume changes or immediately after a Session Connected event.
-
-| Key          | Value            | Description       |
-|--------------|------------------|-------------------|
-| PLAYER_EVENT | `volume_changed` | Name of the Event |
-| VOLUME       | volume           | Volume 0 - 65535  |
-
-#### Shuffle Changed
-
-Fired when the Shuffle toggle is flipped or immediately after a Session Connected event.
-
-| Key          | Value                | Description                   |
-|--------------|----------------------|-------------------------------|
-| PLAYER_EVENT | `shuffle_changed`    | Name of the Event             |
-| SHUFFLE      | True/False           | State of the Shuffle toggle   |
-
-#### Repeat Changed
-
-Fired when the Repeat toggle is flipped or immediately after a Session Connected event.
-
-| Key          | Value            | Description                |
-|--------------|------------------|----------------------------|
-| PLAYER_EVENT | `repeat_changed` | Name of the Event          |
-| REPEAT       | True/False       | State of the Repeat toggle |
-
-#### Auto Play Changed
-
-Fired when the Auto Play toggle is flipped or immediately after a Session Connected event.
-
-| Key          | Value               | Description                   |
-|--------------|---------------------|-------------------------------|
-| PLAYER_EVENT | `auto_play_changed` | Name of the Event             |
-| AUTO_PLAY    | True/False          | State of the Auto Play toggle |
-
-#### Filter Explicit Content Changed
-
-Fired when the Filter Explicit Content toggle is flipped or immediately after a Session Connected event.
-
-| Key          | Value                             | Description                                 |
-|--------------|-----------------------------------|---------------------------------------------|
-| PLAYER_EVENT | `filter_explicit_content_changed` | Name of the Event                           |
-| FILTER       | True/False                        | State of the Filter Explicit Content toggle |
 
 ### Blocking Events
 
