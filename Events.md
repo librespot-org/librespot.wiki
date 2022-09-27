@@ -216,7 +216,7 @@ Seeked / Position Correction are fired when the position changes due to a seek o
 
 #### Unavailable / End of Track / Preload Next / Preloading / Loading / Stopped
 
-Preload Next / Preloading / Loading represent internal `librespot` states are are useful mainly for debugging.
+Preload Next / Preloading / Loading represent internal `librespot` states and are useful mainly for debugging.
 
 Stopped is fired when `librespot` stops.
 
