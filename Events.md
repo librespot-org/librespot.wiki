@@ -139,9 +139,34 @@ elif os.environ['PLAYER_EVENT'] == 'sink':
 
 Non-blocking events do not block `librespot` threads but are buffered and blocking to themselves so that subsequent events are not fired until the event script/program exits after processing the previous event to help guarantee that event scripts/programs do not process events out of order.
 
+#### Session Connected / Session Disconnected
+
+Fired when a user connects to / disconnects from `librespot`.
+
+Session Connected events will be followed immediately by Client Changed, Volume Changed, Auto Play Changed, Filter Explicit Content, Shuffle Changed, and Repeat Changed events so that event consumers will have the initial state of session.
+
+*These Events all share common fields, just `PLAYER_EVENT` is different.*
+| Key           | Value                                        | Description                                         |
+|---------------|----------------------------------------------|-----------------------------------------------------|
+| PLAYER_EVENT  | `session_connected` / `session_disconnected` | Name of the Event                                   |
+| USER_NAME     | User Name                                    | Session User Name (really an ID not a display name) |
+| CONNECTION_ID | Connection ID                                | Session Connection ID                               |
+
+#### Session Client Changed
+
+Fired when the Client changes or immediately after a Session Connected event.
+
+| Key               | Value                    | Description              |
+|-------------------|--------------------------|--------------------------|
+| PLAYER_EVENT      | `session_client_changed` | Name of the Event        |
+| CLIENT_ID         | Client ID                | ID of the Client         |
+| CLIENT_NAME       | Client Name              | Name of the Client       |
+| CLIENT_BRAND_NAME | Client Brand Name        | Brand Name of the Client |
+| CLIENT_MODEL_NAME | Client Model Name        | Model Name of the Client |
+
 #### Track Changed
 
-Fired when the track changes.
+Fired when the Track changes.
 
 *Track Changed has Common Fields shared by both Tracks and Episodes and Fields unique to Tracks and Episodes.*
 
@@ -175,30 +200,6 @@ Fired when the track changes.
 | PUBLISH_TIME | Unix Timestamp | Unix Timestamp of the Publish Time |
 | DESCRIPTION  | Description    | Description of the Show/Episode    |
 
-#### Session Connected / Session Disconnected
-
-Fired when a user connects to / disconnects from `librespot`.
-
-Session Connected events will be followed immediately by Client Changed, Volume Changed, Auto Play Changed, Filter Explicit Content, Shuffle Changed, and Repeat Changed events so that event consumers will have the initial state of session.
-
-*These Events all share common fields, just `PLAYER_EVENT` is different.*
-| Key           | Value                                        | Description                                         |
-|---------------|----------------------------------------------|-----------------------------------------------------|
-| PLAYER_EVENT  | `session_connected` / `session_disconnected` | Name of the Event                                   |
-| USER_NAME     | User Name                                    | Session User Name (really an ID not a display name) |
-| CONNECTION_ID | Connection ID                                | Session Connection ID                               |
-
-#### Session Client Changed
-
-Fired when the Client changes or immediately after a Session Connected event.
-
-| Key               | Value                    | Description              |
-|-------------------|--------------------------|--------------------------|
-| PLAYER_EVENT      | `session_client_changed` | Name of the Event        |
-| CLIENT_ID         | Client ID                | ID of the Client         |
-| CLIENT_NAME       | Client Name              | Name of the Client       |
-| CLIENT_BRAND_NAME | Client Brand Name        | Brand Name of the Client |
-| CLIENT_MODEL_NAME | Client Model Name        | Model Name of the Client |
 
 #### Playing / Paused / Seeked / Position Correction
 
