@@ -1,4 +1,4 @@
-With `librespot --onevent=/path/to/my/event/script/program` users can subscribe to non-blocking events. By also passing `emit-sink-events` users can also subscribe to blocking sink events with the same /script/program. The purpose of blocking sink events is to block the player thread to allow for something to be done before the sink is opened or after it is closed.
+With `librespot --onevent=/path/to/my/event/script/program` users can subscribe to non-blocking events. By also passing `emit-sink-events` users can also subscribe to blocking sink events with the same script/program. The purpose of blocking sink events is to block the player thread to allow for something to be done before the sink is opened or after it is closed.
 
 The type of script/program you use to handle events is completely up to you, `librespot` simply runs the script/program every time an event is fired and passes events via environment variables.
 
@@ -137,9 +137,11 @@ elif os.environ['PLAYER_EVENT'] == 'sink':
 ## Unreleased - `dev`
 ### Non-blocking Events
 
-Non-blocking events do not block `librespot` threads but are buffered and blocking to themselves so that subsequent events are not fired until the event script/program exits after processing the previous event to help guarantee that event script/program do not process events out of order.
+Non-blocking events do not block `librespot` threads but are buffered and blocking to themselves so that subsequent events are not fired until the event script/program exits after processing the previous event to help guarantee that event scripts/programs do not process events out of order.
 
 #### Track Changed
+
+Fired when the track changes.
 
 *Track Changed has Common Fields shared by both Tracks and Episodes and Fields unique to Tracks and Episodes.*
 
@@ -175,6 +177,10 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 
 #### Session Connected / Session Disconnected
 
+Fired when a user connects to / disconnects from `librespot`.
+
+Session Connected events will be followed immediately by Client Changed, Volume Changed, Auto Play Changed, Filter Explicit Content, Shuffle Changed, and Repeat Changed events so that event consumers will have the initial state of session.
+
 *These Events all share common fields, just `PLAYER_EVENT` is different.*
 | Key           | Value                                        | Description                                         |
 |---------------|----------------------------------------------|-----------------------------------------------------|
@@ -183,6 +189,9 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 | CONNECTION_ID | Connection ID                                | Session Connection ID                               |
 
 #### Session Client Changed
+
+Fired when the Client changes or immediately after a Session Connected event.
+
 | Key               | Value                    | Description              |
 |-------------------|--------------------------|--------------------------|
 | PLAYER_EVENT      | `session_client_changed` | Name of the Event        |
@@ -193,6 +202,10 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 
 #### Playing / Paused / Seeked / Position Correction
 
+Playing / Paused fired when `librespot` is in the respectively state.
+
+Seeked / Position Correction are fired when the position changes due to a seek or an internal `librespot` position correction. Track position can be assumed to be advancing at a normal rate otherwise.
+
 *These Events all share common fields, just `PLAYER_EVENT` is different.*
 | Key          | Value                                                   | Description       |
 |--------------|---------------------------------------------------------|-------------------|
@@ -202,6 +215,12 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 
 #### Unavailable / End of Track / Preload Next / Preloading / Loading / Stopped
 
+Preload Next / Preloading / Loading represent internal `librespot` states are are useful mainly for debugging.
+
+Stopped is fired when `librespot` stops.
+
+End of Track is fired at the end of a Track.
+
 *These Events all share common fields, just `PLAYER_EVENT` is different.*  
 | Key          | Value                                                                                  | Description       |
 |--------------|----------------------------------------------------------------------------------------|-------------------|
@@ -209,30 +228,45 @@ Non-blocking events do not block `librespot` threads but are buffered and blocki
 | TRACK_ID     | Spotify Track ID                                                                       | ID of the Track   |
 
 #### Volume Changed
+
+Fired when the Volume changes or immediately after a Session Connected event.
+
 | Key          | Value            | Description       |
 |--------------|------------------|-------------------|
 | PLAYER_EVENT | `volume_changed` | Name of the Event |
 | VOLUME       | volume           | Volume 0 - 65535  |
 
 #### Shuffle Changed
+
+Fired when the Shuffle toggle is flipped or immediately after a Session Connected event.
+
 | Key          | Value                | Description                   |
 |--------------|----------------------|-------------------------------|
 | PLAYER_EVENT | `shuffle_changed`    | Name of the Event             |
 | SHUFFLE      | True/False           | State of the Shuffle toggle   |
 
 #### Repeat Changed
+
+Fired when the Repeat toggle is flipped or immediately after a Session Connected event.
+
 | Key          | Value            | Description                |
 |--------------|------------------|----------------------------|
 | PLAYER_EVENT | `repeat_changed` | Name of the Event          |
 | REPEAT       | True/False       | State of the Repeat toggle |
 
 #### Auto Play Changed
+
+Fired when the Auto Play toggle is flipped or immediately after a Session Connected event.
+
 | Key          | Value               | Description                   |
 |--------------|---------------------|-------------------------------|
 | PLAYER_EVENT | `auto_play_changed` | Name of the Event             |
 | AUTO_PLAY    | True/False          | State of the Auto Play toggle |
 
 #### Filter Explicit Content Changed
+
+Fired when the Filter Explicit Content toggle is flipped or immediately after a Session Connected event.
+
 | Key          | Value                             | Description                                 |
 |--------------|-----------------------------------|---------------------------------------------|
 | PLAYER_EVENT | `filter_explicit_content_changed` | Name of the Event                           |
