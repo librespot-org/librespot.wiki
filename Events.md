@@ -323,7 +323,7 @@ In this section we will focus on events that are the most useful to consumers.
  
 [Seeked / Position Correction](https://github.com/librespot-org/librespot/wiki/Events#playing--paused--seeked--position-correction)
 
-### Keeping track of time
+#### Keeping track of time
 
 The Track's duration can be found in the Track Changed Event. As mentioned above Playing / Paused / Seeked / Position Correction all contain position fields when those Events are fired you should update your current time accordingly.   
   
