@@ -145,7 +145,7 @@ Fired when a user connects to / disconnects from `librespot`.
 
 Session Connected events will be followed immediately by Client Changed, Volume Changed, Auto Play Changed, Filter Explicit Content, Shuffle Changed, and Repeat Changed events so that event consumers will have the initial state of the session.
 
-*These Events all share common fields, just `PLAYER_EVENT` is different.*
+*These Events both share common fields, just `PLAYER_EVENT` is different.*
 | Key           | Value                                        | Description                                         |
 |---------------|----------------------------------------------|-----------------------------------------------------|
 | PLAYER_EVENT  | `session_connected` / `session_disconnected` | Name of the Event                                   |
