@@ -273,6 +273,60 @@ End of Track is fired at the end of a Track.
 | PLAYER_EVENT | `unavailable` / `end_of_track` / `preload_next` / `preloading` / `loading` / `stopped` | Name of the Event |
 | TRACK_ID     | Spotify Track ID                                                                       | ID of the Track   |
 
+### Event Flows
+
+In this section we will focus on events that are the most useful to consumers.
+
+#### A new user connects:
+
+*The Session Connected / Session Disconnected events contain a "username" field but it's not really suitable for display, it's really more of an ID. It will be something like 01234567.*
+
+[Session Connected](https://github.com/librespot-org/librespot/wiki/Events#session-connected--session-disconnected) > [Client Changed](https://github.com/librespot-org/librespot/wiki/Events#session-client-changed) > [Volume Changed](https://github.com/librespot-org/librespot/wiki/Events#volume-changed) > [Auto Play Changed](https://github.com/librespot-org/librespot/wiki/Events#auto-play-changed) > [Filter Explicit Content](https://github.com/librespot-org/librespot/wiki/Events#filter-explicit-content-changed) > [Shuffle Changed](https://github.com/librespot-org/librespot/wiki/Events#shuffle-changed) > [Repeat Changed](https://github.com/librespot-org/librespot/wiki/Events#repeat-changed)
+
+#### A user disconnects:
+
+[Session Disconnected](https://github.com/librespot-org/librespot/wiki/Events#session-connected--session-disconnected)
+
+*All previous Event info is now invalid.*
+
+*A consumer should not count on the session picking up where it left off. It is best not to guess, but to just wait for more events.*
+
+#### The user switches devices:
+
+*For example they started the session on the desktop client and then later used their phone as a control point.*
+
+[Client Changed](https://github.com/librespot-org/librespot/wiki/Events#session-client-changed)
+
+#### A new Track starts:
+
+[Track Changed](https://github.com/librespot-org/librespot/wiki/Events#track-changed) > [Playing / Paused](https://github.com/librespot-org/librespot/wiki/Events#playing--paused--seeked--position-correction)
+
+#### A Track ends:
+
+[End of Track](https://github.com/librespot-org/librespot/wiki/Events#unavailable--end-of-track--preload-next--preloading--loading--stopped)
+
+*If there are tracks left in the playlist or Auto Play or Repeat is enabled End of Track will be immediately followed by Track Changed > Playing/Paused, otherwise Stopped.*
+
+#### Playback stops:
+
+[Stopped](https://github.com/librespot-org/librespot/wiki/Events#unavailable--end-of-track--preload-next--preloading--loading--stopped)
+
+*All previous playback Event info is now invalid.*
+
+*A consumer should not count on the user picking up where they left off. It is best not to guess, but to just wait for more events.* 
+
+#### The user seeks or `librespot` corrects it's time:
+
+*These events can be treated as the same as far as the consumer is concerned.*
+
+*The Track position has changed in some unpredictable way.*
+ 
+[Seeked / Position Correction](https://github.com/librespot-org/librespot/wiki/Events#playing--paused--seeked--position-correction)
+
+### Keeping track of time
+
+The Track's duration can be found in the Track Changed Event. As mentioned above Playing / Paused / Seeked / Position Correction all contain position fields when those Events are fired you should update your current time accordingly.   
+  
 ### Blocking Events
 
 Blocking Events and behavior have not changed and are identical to that of **Released - `master`**. 
