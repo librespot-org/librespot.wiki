@@ -283,6 +283,49 @@ In this section we will focus on events that are the most useful to consumers.
 
 [Session Connected](https://github.com/librespot-org/librespot/wiki/Events#session-connected--session-disconnected) > [Client Changed](https://github.com/librespot-org/librespot/wiki/Events#session-client-changed) > [Volume Changed](https://github.com/librespot-org/librespot/wiki/Events#volume-changed) > [Auto Play Changed](https://github.com/librespot-org/librespot/wiki/Events#auto-play-changed) > [Filter Explicit Content](https://github.com/librespot-org/librespot/wiki/Events#filter-explicit-content-changed) > [Shuffle Changed](https://github.com/librespot-org/librespot/wiki/Events#shuffle-changed) > [Repeat Changed](https://github.com/librespot-org/librespot/wiki/Events#repeat-changed)
 
+An example jsonified output when feed though the [Example Event Handler Script](https://github.com/librespot-org/librespot/blob/dev/contrib/event_handler_example.py):
+```json
+{
+    "event_time": "2022-09-28 20:14:10.695987",
+    "event": "session_connected",
+    "user_name": "XXXXXXXX",
+    "connection_id": "XXXXXXXX"
+}
+{
+    "event_time": "2022-09-28 20:14:10.718546",
+    "event": "session_client_changed",
+    "client_id": "XXXXXXXX",
+    "client_name": "little-baby-war-machine",
+    "client_brand_name": "spotify",
+    "client_model_name": "PC desktop"
+}
+{
+    "event_time": "2022-09-28 20:14:10.736467",
+    "event": "volume_changed",
+    "volume": "65535"
+}
+{
+    "event_time": "2022-09-28 20:14:10.757426",
+    "event": "auto_play_changed",
+    "auto_play": "true"
+}
+{
+    "event_time": "2022-09-28 20:14:10.775620",
+    "event": "filter_explicit_content_changed",
+    "filter": "false"
+}
+{
+    "event_time": "2022-09-28 20:14:10.795816",
+    "event": "shuffle_changed",
+    "shuffle": "false"
+}
+{
+    "event_time": "2022-09-28 20:14:10.817437",
+    "event": "repeat_changed",
+    "repeat": "false"
+}
+```
+
 #### A user disconnects:
 
 [Session Disconnected](https://github.com/librespot-org/librespot/wiki/Events#session-connected--session-disconnected)
@@ -300,6 +343,48 @@ In this section we will focus on events that are the most useful to consumers.
 #### A new Track starts:
 
 [Track Changed](https://github.com/librespot-org/librespot/wiki/Events#track-changed) > [Playing / Paused](https://github.com/librespot-org/librespot/wiki/Events#playing--paused--seeked--position-correction)
+
+An example jsonified output when feed though the [Example Event Handler Script](https://github.com/librespot-org/librespot/blob/dev/contrib/event_handler_example.py):
+```json
+{
+    "event_time": "2022-09-28 20:15:28.674763",
+    "event": "track_changed",
+    "common_metadata_fields": {
+        "item_type": "Track",
+        "track_id": "10Nmj3JCNoMeBQ87uw5j8k",
+        "uri": "spotify:track:10Nmj3JCNoMeBQ87uw5j8k",
+        "name": "Dani California",
+        "duration_ms": "282160",
+        "is_explicit": "false",
+        "language": [
+            "en"
+        ],
+        "covers": [
+            "https://i.scdn.co/image/ab67616d0000b27309fd83d32aee93dceba78517",
+            "https://i.scdn.co/image/ab67616d00001e0209fd83d32aee93dceba78517",
+            "https://i.scdn.co/image/ab67616d0000485109fd83d32aee93dceba78517"
+        ]
+    },
+    "track_metadata_fields": {
+        "number": "1",
+        "disc_number": "1",
+        "popularity": "78",
+        "album": "Stadium Arcadium",
+        "artists": [
+            "Red Hot Chili Peppers"
+        ],
+        "album_artists": [
+            "Red Hot Chili Peppers"
+        ]
+    }
+}
+{
+    "event_time": "2022-09-28 20:15:28.694878",
+    "event": "playing",
+    "track_id": "10Nmj3JCNoMeBQ87uw5j8k",
+    "position_ms": "0"
+}
+```
 
 #### A Track ends:
 
