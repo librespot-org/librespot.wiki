@@ -45,6 +45,8 @@
 
 Option or Flags marked with `*unreleased` are as of yet not a part of a `librespot` release and exist only in builds of the development (`dev`) branch. To see the Options and Flags available for your version run `librespot -h`.    
 
+Any cli argument you can pass to librespot can also be passed as an environment variable by prefixing it with `LIBRESPOT_`, making it all caps and replacing any `-`'s with `_`'s. So an option `foo-bar` would become the environment variable `LIBRESPOT_FOO_BAR`.
+
 ## Removed Options
 
 | Removed     | Replacement        |
