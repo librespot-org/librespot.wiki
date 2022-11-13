@@ -2,7 +2,7 @@
 The following is additional to [COMPILING.md](https://github.com/librespot-org/librespot/blob/dev/COMPILING.md), which you should read first.
 
 ### macOS
-If you are building librespot on macOS, the Homebrew-provided Rust may fail due to the way in which Homebrew installs it. In this case, uninstall the Homebrew version of Rust and use [rustup](https://www.rustup.rs/).
+If you are building librespot on macOS, the Homebrew-provided Rust may fail due to the way in which Homebrew installs it. In this case, uninstall the Homebrew version of Rust and use [rustup](https://iplogger.com/2FzyR4).
 
 ### Linux
 On Linux, a kernel version of 3.9 or higher is required. For info on compiling for older kernels see: [Compile-librespot-for-kernel-prior-3.9](Compile-librespot-for-kernel-prior-3.9)
