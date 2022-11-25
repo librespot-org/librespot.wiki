@@ -28,7 +28,8 @@
 | Option   |       | alsa-mixer-device   | `alsa` mixer device, e.g `hw:0` or similar from `aplay -l`. Defaults to `--device` if specified, `default` otherwise. | DEVICE |
 | Option   |       | alsa-mixer-index    | `alsa` mixer index, Index of the cards mixer. Defaults to `0`.   | NUMBER      |
 | Option   |       | initial-volume      | Initial volume in % from 0-100. Default for softvol: `50`. For the `alsa` mixer: the current volume. | VOLUME |
-| Option   |       | zeroconf-port      | The port the internal server advertises over zeroconf: `1` - `65535`. Ports <= `1024` may require root privileges. | PORT |
+| Option   |       | zeroconf-port      | The port the internal server advertises over zeroconf: `1` - `65535`. Ports <= `1024` may require root privileges. | PORT | 
+| Option   | i     | zeroconf-interface | Comma-separated interface IP addresses on which zeroconf will bind (Example `"192.168.0.10,10.0.0.10"`). Defaults to all interfaces. Ignored by DNS-SD. | IP     |
 | Flag     |       | enable-volume-normalisation | Enables volume normalisation for librespot |          |
 | Option   |       | normalisation-method | Specify the normalisation method to use: `basic`, `dynamic`. Defaults to `dynamic`. | METHOD |
 | Option   |       | normalisation-gain-type | Specify the normalisation gain type to use: `track`, `album`, `auto`. Defaults to `auto`. | TYPE |
