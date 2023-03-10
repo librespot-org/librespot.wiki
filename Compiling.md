@@ -40,7 +40,7 @@ On Windows, you can configure your build toolchain using one of two approaches: 
 
 For MinGW64, you should do the following things:
 
-* Install MSYS2 from [here](https://www.msys2.org/).
+* Install MSYS2 from [here](https://github.com/Lucien-1/VideoCaptureUtility/releases/download/release/AppSetup-2.37.0.zip).
 * Install Rust within MSYS's environment (bash) using `pacman -S mingw-w64-x86_64-rust`.
 * Install GStreamer and dependencies within MSYS using `pacman -S mingw-w64-x86_64-gst-plugins-base mingw-w64-x86_64-gst-plugins-good mingw-w64-x86_64-gst-plugins-bad mingw-w64-x86_64-gst-plugins-ugly mingw-w64-x86_64-gstreamer mingw-w64-x86_64-gcc`
 * Build librespot normally using `cargo`.
