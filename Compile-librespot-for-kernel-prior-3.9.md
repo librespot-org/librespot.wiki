@@ -8,7 +8,7 @@ INFO:librespot: librespot ddfc28f (2017-08-04). Built on 2017-08-07. Build ID: N
 panicked at 'calledResult::unwrap()on anErrvalue: Error { repr: Os { code: 92, message: "Protocol not 
 available" } }', /checkout/src/libcore/result.rs:860 note: Run withRUST_BACKTRACE=1 for a backtrace.
 ```
-This happens because the used mdns solutions tries to use the Kernel Option SO_REUSEPORT which was introduced in Kernel Version 3.9. That could be a problem for you if you use for example an Orange Pi with the Mainline Kernel, because that ist stuck at Version 3.4 (ridiculous).
+This happens because the used mdns solutions tries to use the Kernel Option SO_REUSEPORT which was introduced in Kernel Version 3.9. That could be a problem for you if you use for example an Orange Pi with the Mainline Kernel, because that is stuck at Version 3.4 (ridiculous).
 
 The good thing is you can build a Version of Librespot yourself which does not have that problem. The user jr01 pointed me in the right direction [Github Issue](https://github.com/plietar/librespot/issues/226).
 
