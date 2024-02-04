@@ -74,7 +74,7 @@ Thus, in this example the settings would be:
 ```shell
 ./target/release/librespot [] --backend alsa  \
         --device="hw:0,0" \
-        --mixer="alsa" --mixer-card="hw:0" --mixer-name="Master" \
+        --mixer="alsa" --alsa-mixer-device="hw:0" --alsa-mixer-control="Master" \
 ```
 **NOTE:** You might want to turn on the linear volume mapping `--volume-ctrl linear` when utilising a hardware mixer with Librespot
 
