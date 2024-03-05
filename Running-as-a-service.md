@@ -1,6 +1,6 @@
 # Using systemd
 
-Many distributions use systemd to manage both system services an user services.
+Many distributions use systemd to manage both system services and user services.
 `librespot` can be run as a service using `systemd`.
 
 ## Running as a system-wide service
