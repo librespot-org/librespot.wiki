@@ -18,11 +18,21 @@ docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release 
 docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release --target mipsel-unknown-linux-gnu --no-default-features --features alsa-backend
 ```
 
-For Raspberry Pi 1 or Zero you can build `librespot` for `armv6hf` (ARMv6 with hardware floating point support) by running:
+### Raspberry Pi 1 or Zero (`armv6hf`)
+
+For Raspberry Pi 1 or Zero you can build `librespot` for `armv6hf` (ARMv6 with hardware floating point support) by building the specific docker image:
 ```
-docker run -v /tmp/librespot-build:/build librespot-cross contrib/docker-build-pi-armv6hf.sh
+docker build -t librespot-cross-armv6hf -f contrib/cross-compile-armv6hf/Dockerfile .
 ```
-The compiled binary will also be located in `/tmp/librespot-build/arm-unknown-linux-gnueabihf/release`.
+
+Then run:
+```
+docker run -v /tmp/librespot-build-armv6hf:/build librespot-cross-armv6hf
+```
+
+The compiled binary will also be located here `/tmp/librespot-build-armv6hf/arm-unknown-linux-gnueabihf/release/librespot`.
+
+### Misc.
 
 To resolve the error message `librespot: Error getting 1120 bytes thread-local storage: No such file or directory` on older Raspberry Pi devices (armv6 / target: arm-unknown-linux-musleabihf) will require the following additional compilation option:
 ```
