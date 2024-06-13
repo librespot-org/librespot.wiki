@@ -3,10 +3,18 @@ A cross compilation environment is provided as a docker image. Build the image f
 $ docker build -t librespot-cross -f contrib/Dockerfile .
 ```
 
-The resulting image will build `librespot` for Linux `x86_64`, `aarch64`, `armhf` (compatible e. g. with Raspberry Pi 2 or 3, but not with Raspberry Pi 1 or Zero), `armel` (would run on Pi 1 and Zero, but really slow due to software emulation of floating point operations - see below for how to build for Pi 1 and Zero with hardware floating point support) and `mipsel` when being run without any further command:  
+The resulting image - when being run without any further command - i.e.:
 ```shell
 docker run -v /tmp/librespot-build:/build librespot-cross
 ```
+will build `librespot` for the following Linux architectures:
+* `x86_64` - Intel/AMD (regular PC),
+* `aarch64` - Arm 64-bit - e.g. Raspberry Pi OS 64-bit on Raspberry Pi 3 or later,
+* `armhf` - Arm v7 32-bit with hardware floating point - e.g. Raspberry Pi 2 or 3, but **not** Raspberry Pi 1 or Zero,
+* `armel` - would run on Pi 1 and Zero, but really slow due to software emulation of floating point operations - see below for how to build for Pi 1 and Zero with hardware floating point support.
+
+**Note:** `mipsel` architecture was removed in [PR #1299](https://github.com/librespot-org/librespot/pull/1299).
+
 The compiled binaries will be located in `/tmp/librespot-build/release/` for `x86_64` and in `/tmp/librespot-build/<architecture>/release/` for the other architectures.
 
 If only one architecture is desired, cargo can be invoked directly with the appropriate options:
@@ -15,7 +23,6 @@ docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release 
 docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release --target arm-unknown-linux-gnueabihf --no-default-features --features alsa-backend
 docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release --target arm-unknown-linux-gnueabi --no-default-features --features alsa-backend
 docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release --target aarch64-unknown-linux-gnu --no-default-features --features alsa-backend
-docker run -v /tmp/librespot-build:/build librespot-cross cargo build --release --target mipsel-unknown-linux-gnu --no-default-features --features alsa-backend
 ```
 
 ### Raspberry Pi 1 or Zero (`armv6hf`)
