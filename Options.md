@@ -16,6 +16,7 @@
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
 | Option   | u     | username            | Username used to sign in with.                       | USERNAME    |
 | Option   | p     | password            | Password used to sign in with.                                        | PASSWORD    |
+| Flag     | j     | enable-oauth        | Perform interactive OAuth sign in.              |          |
 | Option   |       | proxy               | Use a proxy for HTTP requests. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. | URL |
 | Option   |       | ap-port             | Connect to an AP with a specified port. If no AP with that port is present a fallback AP will be used. Available ports are usually `80`, `443` and `4070`. | PORT |
 | Flag     |       | disable-discovery   | Disable zeroconf discovery mode.                          |             |
@@ -55,6 +56,36 @@ Any cli argument you can pass to librespot can also be passed as an environment 
 | mixer-card  | alsa-mixer-device  |
 | mixer-index | alsa-mixer-index   |
 | mixer-name  | alsa-mixer-control |
+
+## OAuth Authentication
+
+Password login has been deprecated and is no longer supported. Instead, OAuth authentication must be used. Follow the steps below to authenticate using OAuth:
+
+1. Run the following command to initiate the OAuth process:
+
+    ```sh
+    librespot --cache YOUR_CONFIGURATION_PATH -j
+    ```
+
+2. If there is no token in the specified directory, you will see a log similar to this:
+
+    ```
+    [INFO  librespot] librespot 0.5.0-dev b68516c (Built on 1980-01-01, Build ID: 315532800, Profile: debug)
+    Browse to: https://accounts.spotify.com/authorize?response_type=code&client_id=...
+    ```
+
+    **Note:** This URL contains sensitive information. Please be cautious and avoid sharing it publicly.
+
+3. Open the provided URL in a web browser to complete the login process.
+
+4. If your device is remote, you have two options:
+    - Complete the login process locally and then copy the token directory to the remote location, or use sshfs to mount it remotely.
+    - Use port forwarding to complete the login process remotely, you can see the port need to be forwarded from the log:
+
+
+    ```
+    [INFO  librespot_oauth] OAuth server listening on 127.0.0.1:5588
+    ```
 
 ## Volume normalisation
 
