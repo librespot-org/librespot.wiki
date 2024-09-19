@@ -78,7 +78,8 @@ Password login has been deprecated and is no longer supported. Instead, OAuth au
 
 3. Open the provided URL in a web browser to complete the login process.
 
-4. If your device is remote, you have two options:
+4. If your device is remote, you have three options:
+    - copy full last url from web browser `http://127.0.0.1:5588/login?code=...` and open new ssh connection and run wget with copied link `wget http://127.0.0.1:5588/login?code=...` 
     - Complete the login process locally and then copy the token directory to the remote location, or use sshfs to mount it remotely.
     - Use port forwarding to complete the login process remotely, you can see the port need to be forwarded from the log:
 
