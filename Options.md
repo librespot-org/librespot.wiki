@@ -16,7 +16,7 @@
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
 | Flag     | j     | enable-oauth        | Perform interactive OAuth sign in. Ideally used alongside `cache`/`system-cache` options. | |
 | Option   | K     | oauth-port          | OAuth server redirect port. Use `0` to disable the server i.e. when a web browser is unavalable. Defaults to `5588`. | PORT |  
-| Option   | k     | access-token        | Spotify access-token to sign in with. Must include 'streaming' scope. A token can be obtained using `librespot-oauth` or [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization). | TOKEN |
+| Option   | k     | access-token        | Spotify access-token to sign in with. Must include 'streaming' scope. A token can be obtained using `librespot-oauth` or [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization). Ideally used alongside cache/system-cache options. | TOKEN |
 | Option   | u     | username            | Username to use cached credetials for.          | USERNAME    |
 | Option   | p     | password            | Password used to sign in with. DEPRECATED since v0.5 | PASSWORD    |
 | Option   |       | proxy               | Use a proxy for HTTP requests. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. | URL |
@@ -59,36 +59,60 @@ Any cli argument you can pass to librespot can also be passed as an environment 
 | mixer-index | alsa-mixer-index   |
 | mixer-name  | alsa-mixer-control |
 
-## OAuth Authentication
+## Authentication
 
-Password login has been deprecated and is no longer supported. Instead, OAuth authentication must be used. Follow the steps below to authenticate using OAuth:
+Password login has been deprecated and is no longer supported. Instead, use either OAuth, access token or discovery to login to your Spotfy Premium account.
 
-1. Run the following command to initiate the OAuth process:
+### OAuth
+
+This is the same methodology used by Spotify's desktop player where by the user completes a one-time, interactive authorization process in their web browser. Providing caching is enabled (either `--cache` or `--system-cache`), the resulting credentials data will be stored and reused for future logins. If you don't have a web browser running on your machine, see the note below.
+
+1. Run the following command to initiate the OAuth process.
 
     ```sh
-    librespot --cache YOUR_CONFIGURATION_PATH -j
+    librespot --cache /some/dir --enable-oauth
     ```
 
-2. If there is no token in the specified directory, you will see a log similar to this:
+2. If there is no existing cached credentials in the specified directory, you will see a message similar to this:
 
-    ```
-    [INFO  librespot] librespot 0.5.0-dev b68516c (Built on 1980-01-01, Build ID: 315532800, Profile: debug)
-    Browse to: https://accounts.spotify.com/authorize?response_type=code&client_id=...
-    ```
+> ```
+> [INFO  librespot] librespot 0.5.0-dev b68516c (Built on 1980-01-01, Build ID: 315532800, Profile: debug)
+> Browse to: https://accounts.spotify.com/authorize?response_type=code&client_id=...
+> ```
 
-    **Note:** This URL contains sensitive information. Please be cautious and avoid sharing it publicly.
+3. Open the provided URL in your web browser to complete the login process.
 
-3. Open the provided URL in a web browser to complete the login process.
+If your device doesn't have a web browser (e.g. headless/remote), run the following and open the URL in a browser running on a different machine:
 
-4. If your device is remote, you have three options:
-    - copy full last url from web browser `http://127.0.0.1:5588/login?code=...` and open new ssh connection and run wget with copied link `wget http://127.0.0.1:5588/login?code=...` 
-    - Complete the login process locally and then copy the token directory to the remote location, or use sshfs to mount it remotely.
-    - Use port forwarding to complete the login process remotely, you can see the port need to be forwarded from the log:
+```sh
+librespot --cache /some/dir --enable-oauth --oauth-port 0
+```
 
+The final OAuth redirect will fail to load, copy the entire `http://127.0.0.1/login?code=....` redirect URL from your browser to the waiting librespot prompt.
 
-    ```
-    [INFO  librespot_oauth] OAuth server listening on 127.0.0.1:5588
-    ```
+Alternatively, complete the process on a different machine running librespot and copy the resulting cached credentials data, or use SSH port-forwarding of the `oauth-port` (default 5588).
+
+> ```
+> [INFO  librespot_oauth] OAuth server listening on 127.0.0.1:5588
+> ```
+
+### Access token
+
+Provide a Spotify access token with 'streaming' scope using the `--access-token` option. Such a token can be obtained by completing
+[Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization) or using the facility on their
+[Web SDK getting started guide](https://developer.spotify.com/documentation/web-playback-sdk/tutorials/getting-started).
+A token can also be obtained using [librespot-oauth](https://github.com/librespot-org/librespot/blob/dev/oauth/examples/oauth.rs):
+
+```sh
+cargo install librespot-oauth --example oauth && oauth
+```
+
+These tokens have a limited lifetime. Providing caching is enabled (either `--cache` or `--system-cache`), the resulting credentials data will be stored and reused for future logins.
+
+### Discovery
+
+Select the librespot instance from within Spotify's client to authenticate via Spotify Connect. 
+
 
 ## Volume normalisation
 
