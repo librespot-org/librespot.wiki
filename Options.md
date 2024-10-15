@@ -82,6 +82,8 @@ This is the same methodology used by Spotify's desktop player where by the user 
 
 3. Open the provided URL in your web browser to complete the login process.
 
+***
+
 If your device doesn't have a web browser (e.g. headless/remote), run the following and open the URL in a browser running on a different machine:
 
 ```sh
@@ -92,9 +94,7 @@ The final OAuth redirect will fail to load, copy the entire `http://127.0.0.1/lo
 
 Alternatively, complete the process on a different machine running librespot and copy the resulting cached credentials data, or use SSH port-forwarding of the `oauth-port` (default 5588).
 
-> ```
-> [INFO  librespot_oauth] OAuth server listening on 127.0.0.1:5588
-> ```
+***
 
 ### Access token
 
