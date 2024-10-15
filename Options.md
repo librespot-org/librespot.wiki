@@ -4,7 +4,7 @@
 | Option   | c     | cache               | Path to a directory where files will be cached. | PATH        |
 | Option   |       | system-cache        | Path to a directory where system files (credentials, volume) will be cached. May be different from the cache option value. | PATH |
 | Option   |       | cache-size-limit    | Limits the size of the cache for audio files. It's possible to use suffixes like `K`, `M` or `G`. | SIZE |
-| Flag     |       | disable-audio-cache | Disable caching of the audio data.              |             |
+| Flag     |       | disable-audio-cache | Disable caching of the audio data. Not advisable with OAuth authentication. |             |
 | Flag     |       | disable-credential-cache | Disable caching of credentials.            |             |
 | Flag     | q     | quiet                    | Only log warning and error messages.       |             |
 | Option   | n     | name                | Device name.                                     | NAME        |
@@ -14,9 +14,11 @@
 | Flag     |       | emit-sink-events    | Run PROGRAM set by `--onevent` before sink is opened and after it is closed. | |
 | Option   | V     | version             | Display librespot version string.               |             |
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
-| Option   | u     | username            | Username used to sign in with.                       | USERNAME    |
-| Option   | p     | password            | Password used to sign in with.                                        | PASSWORD    |
-| Flag     | j     | enable-oauth        | Perform interactive OAuth sign in.              |          |
+| Flag     | j     | enable-oauth        | Perform interactive OAuth sign in. Ideally used alongside `cache`/`system-cache` options. | |
+| Option   | K     | oauth-port          | OAuth server redirect port. Use `0` to disable the server i.e. when a web browser is unavalable. Defaults to `5588`. | PORT |  
+| Option   | k     | access-token        | Spotify access-token to sign in with. Must include 'streaming' scope. A token can be obtained using `librespot-oauth` or [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization). | TOKEN |
+| Option   | u     | username            | Username to use cached credetials for.          | USERNAME    |
+| Option   | p     | password            | Password used to sign in with. DEPRECATED since v0.5 | PASSWORD    |
 | Option   |       | proxy               | Use a proxy for HTTP requests. Proxy should be an HTTP proxy in the form ```http://ip:port```, and can also be passed using the all-lowercase ```http_proxy``` environment variable. | URL |
 | Option   |       | ap-port             | Connect to an AP with a specified port. If no AP with that port is present a fallback AP will be used. Available ports are usually `80`, `443` and `4070`. | PORT |
 | Flag     |       | disable-discovery   | Disable zeroconf discovery mode.                          |             |
