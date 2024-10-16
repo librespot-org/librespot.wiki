@@ -65,7 +65,7 @@ Password login has been deprecated and is no longer supported. Instead, use eith
 
 ### OAuth
 
-This is the same methodology used by Spotify's desktop player where by the user completes a one-time, interactive authorization process in their web browser. Providing caching is enabled (either `--cache` or `--system-cache`), the resulting credentials data will be stored and reused for future logins. If you don't have a web browser running on your machine, see the note below.
+This is the same methodology used by Spotify's desktop player where by the user completes a one-time, interactive authorization process in their web browser. Providing caching is enabled (either `--cache` or `--system-cache`), the resulting credentials data will be stored and reused for future logins. If you don't have a web browser running on your machine, there's a [headless version](https://github.com/librespot-org/librespot/wiki/Options#headless-oauth).
 
 1. Run the following command to initiate the OAuth process.
 
@@ -84,15 +84,19 @@ This is the same methodology used by Spotify's desktop player where by the user 
 
 ***
 
-If your device doesn't have a web browser (e.g. headless/remote), run the following and open the URL in a browser running on a different machine:
+#### Headless OAuth
+
+If your device doesn't have a web browser (e.g. headless/remote), run the following and open the provided URL in a browser running on a _different _machine:
 
 ```sh
 librespot --cache /some/dir --enable-oauth --oauth-port 0
 ```
 
-The final OAuth redirect will fail to load, copy the entire `http://127.0.0.1/login?code=....` redirect URL from your browser to the waiting librespot prompt.
+When the final OAuth redirect fails to load, copy the entire `http://127.0.0.1/login?code=....` redirect URL from your browser back to the waiting librespot prompt on your headless device.
 
-Alternatively, complete the process on a different machine running librespot and copy the resulting cached credentials data, or use SSH port-forwarding of the `oauth-port` (default 5588).
+Alternatively, if you want more complicated options:
+* Run librespot on a different machine, complete the OAuth process there, and copy the resulting cached credentials data back over to your headless device.
+* Use SSH port-forwarding of the `oauth-port` (default 5588) from your different machine back to your headless device, enabling the final OAuth redirect to complete properly.
 
 ***
 
@@ -107,7 +111,7 @@ A token can also be obtained using [librespot-oauth](https://github.com/librespo
 cargo install librespot-oauth --example oauth && oauth
 ```
 
-These tokens have a limited lifetime. Providing caching is enabled (either `--cache` or `--system-cache`), the resulting credentials data will be stored and reused for future logins.
+These tokens have a limited lifetime. However, providing caching is enabled (either `--cache` or `--system-cache`), the resulting credentials data will be stored and reused for future logins.
 
 ### Discovery
 
