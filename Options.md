@@ -130,7 +130,7 @@ During the attack and release period, the rate of change from zero to full effec
 
 ### Basic
 
-The volume is increased or decreased as per the average ReplayGain of that track or its album. If that would result in peaks over a certain threshold. This gain is fixed for the entire duration of the track. This mode may be deprecated in a future release. 
+The volume is increased or decreased as per the average ReplayGain of that track or its album. If that would result in peaks above the maximum possible signal level (clipping), the gain is reduced accordingly. This gain is fixed for the entire duration of the track. This mode may be deprecated in a future release. 
 
 The equivalent `librespot` options to match the volume normalisation settings in official Spotify clients are:
   
