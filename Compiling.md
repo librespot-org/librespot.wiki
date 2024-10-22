@@ -60,4 +60,9 @@ On Debian / Ubuntu, the following command will install the build dependencies:
 apt install libavahi-compat-libdnssd-dev pkg-config
 ```
 
-If `with-dns-sd` is enabled, librespot will crash if Avahi or Bonjour is not running. On the other hand, if `with-dns-sd` was not enabled, librespot might interfere with Avahi, Bonjour or other librespot instances if running, or even crash on some OSs.
+On the target system, install the runtime dependency:
+```shell
+apt install libavahi-compat-libdnssd1
+```
+
+If `with-dns-sd` is enabled, librespot will crash if Avahi or Bonjour is not running. On the other hand, if `with-dns-sd` was not enabled, librespot might interfere with Avahi, Bonjour or other librespot instances if running, or even crash on some OSs. A typical symptom is that Avahi detects a host name conflict, and then retries with '-2' appended to the host name, leading to 'hostname.local' not being resolved any longer.
