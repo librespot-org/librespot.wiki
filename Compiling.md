@@ -12,7 +12,7 @@ The usage of [aws-lc-sys](https://crates.io/crates/aws-lc-sys) as a dependency m
 
 **Linux**: https://aws.github.io/aws-lc-rs/requirements/linux.html
 
-**macOS/OS**: https://aws.github.io/aws-lc-rs/requirements/apple.html
+**macOS/IOS**: https://aws.github.io/aws-lc-rs/requirements/apple.html
 
 **Windows**: https://aws.github.io/aws-lc-rs/requirements/windows.html
 
