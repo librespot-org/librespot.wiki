@@ -7,6 +7,15 @@ If you are building librespot on macOS, the Homebrew-provided Rust may fail due 
 ### Linux
 On Linux, a kernel version of 3.9 or higher is required. For info on compiling for older kernels see: [Compile-librespot-for-kernel-prior-3.9](Compile-librespot-for-kernel-prior-3.9)
 
+### Linux/macOs/Windows
+The usage of [aws-lc-sys](https://crates.io/crates/aws-lc-sys) as a dependency may require additional steps in order to compile for different target system. Further reading is recommended, especially when compiling for **Windows**.
+
+**Linux**: https://aws.github.io/aws-lc-rs/requirements/linux.html
+
+**macOS/OS**: https://aws.github.io/aws-lc-rs/requirements/apple.html
+
+**Windows**: https://aws.github.io/aws-lc-rs/requirements/windows.html
+
 ## Features
 The default for librespot is to build with [Rodio](https://github.com/RustAudio/rodio) for audio playback.
 However you can use cargo's feature flags to change these defaults like:
