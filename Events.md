@@ -6,135 +6,9 @@ The type of script/program you use to handle events is completely up to you, `li
 `PLAYER_EVENT` will contain the name of the Event. Additional environment variables will follow depending on the Event.
 
 The mapping is as follows: 
-## Released - `master`
-### Non-blocking Events
 
-Non-blocking events are non-blocking in every sense. They do not block `librespot` threads in any way and the event script/program is run in it's own separate thread for each and every event. `librespot`'s event handler does not wait for event scripts/programs to exit before it fires the next event. This can lead to data race situations if the events take a variable amount of time for the script/program to process. It is up to the user to keep track of event sequencing. *This has been fixed in dev.*   
+## Current; >= 0.5.0
 
-#### Changed
-| Key          | Value            | Description              |
-|--------------|------------------|--------------------------|
-| PLAYER_EVENT | `changed`        | Name of the Event        |
-| OLD_TRACK_ID | Spotify Track ID | ID of the previous Track |
-| TRACK_ID     | Spotify Track ID | ID of the new Track      |
-
-#### Started
-| Key          | Value            | Description       |
-|--------------|------------------|-------------------|
-| PLAYER_EVENT | `started`        | Name of the Event |
-| TRACK_ID     | Spotify Track ID | ID of the Track   |
-
-#### Stopped
-| Key          | Value            | Description       |
-|--------------|------------------|-------------------|
-| PLAYER_EVENT | `stopped`        | Name of the Event |
-| TRACK_ID     | Spotify Track ID | ID of the Track   |
-
-#### Playing
-| Key          | Value            | Description       |
-|--------------|------------------|-------------------|
-| PLAYER_EVENT | `playing`        | Name of the Event |
-| TRACK_ID     | Spotify Track ID | ID of the Track   |
-| DURATION_MS  | Milliseconds     | Duration in ms    |
-| POSITION_MS  | Milliseconds     | Position in ms    |
-
-#### Paused
-| Key          | Value            | Description       |
-|--------------|------------------|-------------------|
-| PLAYER_EVENT | `paused`         | Name of the Event |
-| TRACK_ID     | Spotify Track ID | ID of the Track   |
-| DURATION_MS  | Milliseconds     | Duration in ms    |
-| POSITION_MS  | Milliseconds     | Position in ms    |
-
-#### Preloading
-| Key          | Value            | Description       |
-|--------------|------------------|-------------------|
-| PLAYER_EVENT | `preloading`     | Name of the Event |
-| TRACK_ID     | Spotify Track ID | ID of the Track   |
-
-#### Volume Set
-| Key          | Value        | Description       |
-|--------------|--------------|-------------------|
-| PLAYER_EVENT | `volume_set` | Name of the Event |
-| VOLUME       | volume       | Volume 0 - 65535  |
-
-
-### Blocking Events
-
-Blocking events are blocking in every sense. They block `librespot`'s player thread and also therefore block themselves. `librespot`'s player thread will not unblock until the event script/program exits. Blocking events will not be fired by default for that reason. Use blocking events with care.
-
-#### Running
-| Key          | Value     | Description                    |
-|--------------|-----------|--------------------------------|
-| PLAYER_EVENT | `sink`    | Name of the Event              |
-| SINK_STATUS  | `running` | The sink is about to be opened |
-
-#### Temporarily Closed (*Transient State*)
-| Key          | Value               | Description                                                             |
-|--------------|---------------------|-------------------------------------------------------------------------|
-| PLAYER_EVENT | `sink`              | Name of the Event                                                       |
-| SINK_STATUS  | `temporarily_closed`| The sink has closed, but more than likely will be reopened very shortly |
-
-#### Closed
-| Key          | Value    | Description         |
-|--------------|----------|---------------------|
-| PLAYER_EVENT | `sink`   | Name of the Event   |
-| SINK_STATUS  | `closed` | The sink has closed |
-
-### Example
-
-Here is an example Python skeleton to further illustrate:
-```python3
-#!/usr/bin/python3
-
-import os
-
-# Non-blocking Events
-if os.environ['PLAYER_EVENT'] == 'changed':
-    old_track_id = os.environ['OLD_TRACK_ID']
-    new_track_id = os.environ['TRACK_ID']
-    # do stuff
-
-elif os.environ['PLAYER_EVENT'] == 'started':
-    track_id = os.environ['TRACK_ID']
-    # do suff
-
-elif os.environ['PLAYER_EVENT'] == 'stopped':
-    track_id = os.environ['TRACK_ID']
-    # do stuff
-   
-elif os.environ['PLAYER_EVENT'] == 'playing':
-    track_id = os.environ['TRACK_ID']
-    track_duration_ms = os.environ['DURATION_MS']
-    track_position_ms = os.environ['POSITION_MS']
-    # do stuff
-
-elif os.environ['PLAYER_EVENT'] == 'paused':
-    track_id = os.environ['TRACK_ID']
-    track_duration_ms = os.environ['DURATION_MS']
-    track_position_ms = os.environ['POSITION_MS']
-    # do stuff
-
-elif os.environ['PLAYER_EVENT'] == 'preloading':
-    track_id = os.environ['TRACK_ID']
-    # do stuff
-
-elif os.environ['PLAYER_EVENT'] == 'volume_set':
-    volume = os.environ['VOLUME']
-    # do stuff
-
-# Blocking Events
-elif os.environ['PLAYER_EVENT'] == 'sink':
-    status = os.environ['SINK_STATUS']
-
-    if status == 'running':
-        # do stuff
-    elif status == 'temporarily_closed':
-        # do stuff
-    elif status == 'closed':
-        # do stuff
-```
-## Unreleased - `dev`
 ### Non-blocking Events
 
 Non-blocking events do not block `librespot` threads but are buffered and blocking to themselves so that subsequent events are not fired until the event script/program exits after processing the previous event to help guarantee that event scripts/programs do not process events out of order.
@@ -414,10 +288,140 @@ The Track's duration can be found in the Track Changed Event. As mentioned above
   
 ### Blocking Events
 
-Blocking Events and behavior have not changed and are identical to that of **Released - `master`**. 
+Blocking Events and behavior have not changed and are identical to that of the legacy behaviour, documented below.
 
 ### Example
 
 An example non-blocking Event Python script can be found [Here](https://github.com/librespot-org/librespot/blob/dev/contrib/event_handler_example.py).
 
-Refer to the above [**Released - `master`** Example](https://github.com/librespot-org/librespot/wiki/Events#example) for Blocking Events.
+Refer to the below [Example](https://github.com/librespot-org/librespot/wiki/Events#example) for Blocking Events.
+
+## Legacy; < 0.5.0
+
+### Non-blocking Events
+
+Non-blocking events are non-blocking in every sense. They do not block `librespot` threads in any way and the event script/program is run in it's own separate thread for each and every event. `librespot`'s event handler does not wait for event scripts/programs to exit before it fires the next event. This can lead to data race situations if the events take a variable amount of time for the script/program to process. It is up to the user to keep track of event sequencing. *This has been fixed in dev.*   
+
+#### Changed
+| Key          | Value            | Description              |
+|--------------|------------------|--------------------------|
+| PLAYER_EVENT | `changed`        | Name of the Event        |
+| OLD_TRACK_ID | Spotify Track ID | ID of the previous Track |
+| TRACK_ID     | Spotify Track ID | ID of the new Track      |
+
+#### Started
+| Key          | Value            | Description       |
+|--------------|------------------|-------------------|
+| PLAYER_EVENT | `started`        | Name of the Event |
+| TRACK_ID     | Spotify Track ID | ID of the Track   |
+
+#### Stopped
+| Key          | Value            | Description       |
+|--------------|------------------|-------------------|
+| PLAYER_EVENT | `stopped`        | Name of the Event |
+| TRACK_ID     | Spotify Track ID | ID of the Track   |
+
+#### Playing
+| Key          | Value            | Description       |
+|--------------|------------------|-------------------|
+| PLAYER_EVENT | `playing`        | Name of the Event |
+| TRACK_ID     | Spotify Track ID | ID of the Track   |
+| DURATION_MS  | Milliseconds     | Duration in ms    |
+| POSITION_MS  | Milliseconds     | Position in ms    |
+
+#### Paused
+| Key          | Value            | Description       |
+|--------------|------------------|-------------------|
+| PLAYER_EVENT | `paused`         | Name of the Event |
+| TRACK_ID     | Spotify Track ID | ID of the Track   |
+| DURATION_MS  | Milliseconds     | Duration in ms    |
+| POSITION_MS  | Milliseconds     | Position in ms    |
+
+#### Preloading
+| Key          | Value            | Description       |
+|--------------|------------------|-------------------|
+| PLAYER_EVENT | `preloading`     | Name of the Event |
+| TRACK_ID     | Spotify Track ID | ID of the Track   |
+
+#### Volume Set
+| Key          | Value        | Description       |
+|--------------|--------------|-------------------|
+| PLAYER_EVENT | `volume_set` | Name of the Event |
+| VOLUME       | volume       | Volume 0 - 65535  |
+
+
+### Blocking Events
+
+Blocking events are blocking in every sense. They block `librespot`'s player thread and also therefore block themselves. `librespot`'s player thread will not unblock until the event script/program exits. Blocking events will not be fired by default for that reason. Use blocking events with care.
+
+#### Running
+| Key          | Value     | Description                    |
+|--------------|-----------|--------------------------------|
+| PLAYER_EVENT | `sink`    | Name of the Event              |
+| SINK_STATUS  | `running` | The sink is about to be opened |
+
+#### Temporarily Closed (*Transient State*)
+| Key          | Value               | Description                                                             |
+|--------------|---------------------|-------------------------------------------------------------------------|
+| PLAYER_EVENT | `sink`              | Name of the Event                                                       |
+| SINK_STATUS  | `temporarily_closed`| The sink has closed, but more than likely will be reopened very shortly |
+
+#### Closed
+| Key          | Value    | Description         |
+|--------------|----------|---------------------|
+| PLAYER_EVENT | `sink`   | Name of the Event   |
+| SINK_STATUS  | `closed` | The sink has closed |
+
+### Example
+
+Here is an example Python skeleton to further illustrate:
+```python3
+#!/usr/bin/python3
+
+import os
+
+# Non-blocking Events
+if os.environ['PLAYER_EVENT'] == 'changed':
+    old_track_id = os.environ['OLD_TRACK_ID']
+    new_track_id = os.environ['TRACK_ID']
+    # do stuff
+
+elif os.environ['PLAYER_EVENT'] == 'started':
+    track_id = os.environ['TRACK_ID']
+    # do suff
+
+elif os.environ['PLAYER_EVENT'] == 'stopped':
+    track_id = os.environ['TRACK_ID']
+    # do stuff
+   
+elif os.environ['PLAYER_EVENT'] == 'playing':
+    track_id = os.environ['TRACK_ID']
+    track_duration_ms = os.environ['DURATION_MS']
+    track_position_ms = os.environ['POSITION_MS']
+    # do stuff
+
+elif os.environ['PLAYER_EVENT'] == 'paused':
+    track_id = os.environ['TRACK_ID']
+    track_duration_ms = os.environ['DURATION_MS']
+    track_position_ms = os.environ['POSITION_MS']
+    # do stuff
+
+elif os.environ['PLAYER_EVENT'] == 'preloading':
+    track_id = os.environ['TRACK_ID']
+    # do stuff
+
+elif os.environ['PLAYER_EVENT'] == 'volume_set':
+    volume = os.environ['VOLUME']
+    # do stuff
+
+# Blocking Events
+elif os.environ['PLAYER_EVENT'] == 'sink':
+    status = os.environ['SINK_STATUS']
+
+    if status == 'running':
+        # do stuff
+    elif status == 'temporarily_closed':
+        # do stuff
+    elif status == 'closed':
+        # do stuff
+```
