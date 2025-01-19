@@ -5,6 +5,12 @@ The type of script/program you use to handle events is completely up to you, `li
 # Event Keys and Values
 `PLAYER_EVENT` will contain the name of the Event. Additional environment variables will follow depending on the Event.
 
+> [!TIP]
+> Some fields use `\n` to separate multiple occurrences of a field. When using `echo` to print out the value of an `$ENV_VAR`, it needs to be surrounded by quotation marks to properly print out the value. Otherwise, the `\n` might be replaced by a whitespace.
+> ```sh
+> echo -e "$ENV_VAR"
+> ```
+
 The mapping is as follows: 
 
 ## Current; >= 0.5.0
