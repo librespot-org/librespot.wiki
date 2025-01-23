@@ -102,9 +102,7 @@ This behavior is subject to change as GStreamer makes changes to the behavior of
 
 To customize the back end of the GStreamer pipeline, you need to learn a bit about pipeline syntax. [Here](https://gstreamer.freedesktop.org/documentation/tools/gst-launch.html?gi-language=c) are some great examples. This behavior is not unique to `librespot`; we are using the same pipeline parsing engine as `gst-launch-1.0`.
 
-**Very important:** The first characters of your `device` parameter should be either whitespace, or an exclamation mark `!`. So prepending any amount of whitespace is fine, because GStreamer ignores whitespace in pipeline syntax, but the first non-whitespace character must be `!`.
-
-After that first `!`,  the first element you declare will be receiving some type of audio samples (by default 16-bit signed integer, can be changed using the `--format` option), interleaved PCM audio samples with a sample rate of 44100 Hz and two channels. In most cases, just sticking an `! audioconvert` or -- at worst -- `! audioconvert ! audioresample` in the start of your pipeline should cause GStreamer to perform any necessary format conversion so that your downstream pipeline elements can use the data being passed in.
+The first element you declare will be receiving some type of audio samples (by default 16-bit signed integer, can be changed using the `--format` option), interleaved PCM audio samples with a sample rate of 44100 Hz and two channels. In most cases, just sticking an `audioconvert` or -- at worst -- `audioconvert ! audioresample` in the start of your pipeline should cause GStreamer to perform any necessary format conversion so that your downstream pipeline elements can use the data being passed in.
 
 You can test your custom pipeline code independent of `librespot` using `gst-launch` (usually `gst-launch-1.0` on most systems) as follows:
 
@@ -122,17 +120,17 @@ Here are some full examples of invoking librespot with GStreamer.
 
 1. **Send audio out to DirectSound on Windows**
 
-From a cmd shell: `librespot.exe -u 12345 -p password -n kitchen --backend gstreamer --device "! audioconvert ! directsoundsink"`
+From a cmd shell: `librespot.exe -u 12345 -p password -n kitchen --backend gstreamer --device "audioconvert ! directsoundsink"`
 
 2. **Change the pitch of the audio to 90% of its original pitch and send audio out to PulseAudio on Linux**
 
-From a bash/zsh shell: `./librespot -u 12345 -p password -n kitchen --backend gstreamer --device '! audioconvert ! pitch pitch=0.9 ! audioconvert ! pulsesink'`
+From a bash/zsh shell: `./librespot -u 12345 -p password -n kitchen --backend gstreamer --device 'audioconvert ! pitch pitch=0.9 ! audioconvert ! pulsesink'`
 
 You should note that in both Bash and Windows CMD, I put quotes around the pipeline content. The reason is that `librespot` expects the entire `device` to be read in as a single argument to `librespot`, so if you have any spaces in the pipeline that get interpreted by the shell as argument separators, it won't work.
 
 Here is an **INCORRECT** example that does not properly quote the `device` argument:
 
-3. **INCORRECT**: `./librespot -u 12345 -p password -n kitchen --backend gstreamer --device ! audioconvert ! alsasink`
+3. **INCORRECT**: `./librespot -u 12345 -p password -n kitchen --backend gstreamer --device audioconvert ! alsasink`
 
 **Why GStreamer?**
 
