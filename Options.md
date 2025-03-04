@@ -106,7 +106,7 @@ Alternatively, if you want more complicated options:
 Provide a Spotify access token with 'streaming' scope using the `--access-token` option. Such a token can be obtained in a variety of methods depending on your needs:
 * visiting https://open.spotify.com/get_access_token in your browser while logged into your Spotify account (using `curl` doesn't work).
 * re-implementing [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization) yourself.
-* programmatically using [librespot-oauth](https://github.com/librespot-org/librespot/blob/dev/oauth/examples/oauth.rs) e.g.
+* programmatically using [librespot-oauth](https://github.com/librespot-org/librespot/blob/dev/oauth/examples/oauth_sync.rs) e.g.
 
 ```sh
 cargo install librespot-oauth --example oauth && oauth
