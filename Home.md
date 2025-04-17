@@ -1,4 +1,4 @@
-Welcome to the librespot wiki! hi Don't forget to read [README.md](https://github.com/librespot-org/librespot/blob/dev/README.md) first. This wiki builds on the basics documented there.
+Welcome to the librespot wiki! Don't forget to read [README.md](https://github.com/librespot-org/librespot/blob/dev/README.md) first. This wiki builds on the basics documented there.
 
 # librespot
 *librespot* is an open source client library for Spotify. It enables
