@@ -15,7 +15,7 @@
 | Option   | V     | version             | Display librespot version string.               |             |
 | Flag     | v     | verbose             | Enable verbose output                           | PROGRAM     |
 | Flag     | j     | enable-oauth        | Perform interactive OAuth sign in. Ideally used alongside `--cache`/`--system-cache` options. [Details](https://github.com/librespot-org/librespot/wiki/Options#oauth) | |
-| Option   | K     | oauth-port          | OAuth server redirect port. Use `0` to disable the server i.e. when a web browser is unavalable. Defaults to `5588`. | PORT |  
+| Option   | K     | oauth-port          | OAuth server redirect port. Use `0` to disable the automatic OAuth response handling server i.e. when a web browser is unavalable on the local machine. Defaults to `5588`. | PORT |  
 | Option   | k     | access-token        | Spotify access-token to sign in with. Must include 'streaming' scope. A token can be obtained using `librespot-oauth` or [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization). Ideally used alongside `--cache`/`--system-cache` options. [Details](https://github.com/librespot-org/librespot/wiki/Options#access-token) | TOKEN |
 | Option   | u     | username            | Username to use cached credetials for.          | USERNAME    |
 | Option   | p     | password            | Password used to sign in with. DEPRECATED since v0.5 | PASSWORD    |
