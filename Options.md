@@ -103,15 +103,14 @@ Alternatively, if you want more complicated options:
 
 ### Access token
 
-Provide a Spotify access token with 'streaming' scope using the `--access-token` option. Such a token can be obtained in a variety of methods depending on your needs:
+Provide a Spotify access token with 'streaming' scope using the `--access-token` option. These access tokens have a limited lifetime. However, providing caching is enabled (using either librespot option --cache or --system-cache), the resulting credentials data will be stored and can be reused for future logins, so you only need to do this one. Such an access token can be obtained in a variety of methods depending on your needs:
 * programmatically using [librespot-oauth](https://github.com/librespot-org/librespot/blob/dev/oauth/examples/oauth_sync.rs) e.g.
 ```sh
 cargo install librespot-oauth --example oauth_sync && oauth_sync
 ```
 * re-implementing [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization) yourself.
-* visiting https://open.spotify.com/get_access_token in your browser while logged into your Spotify account (using `curl` doesn't work). **Note that this no longer works, see https://github.com/librespot-org/librespot/issues/1475**
+* visiting https://open.spotify.com/get_access_token in your browser while logged into your Spotify account (using `curl` doesn't work). **[Note this method no longer works](https://github.com/librespot-org/librespot/issues/1475)**.
 
-These tokens have a limited lifetime. However, providing caching is enabled (using either `--cache` or `--system-cache`), the resulting credentials data will be stored and reused for future logins so you only need to use this option once.
 
 ### Discovery
 
