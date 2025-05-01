@@ -108,7 +108,7 @@ Obtain credentials by providing a Spotify access token with 'streaming' scope us
 ```sh
 cargo install librespot-oauth --example oauth_sync && oauth_sync
 ```
-* re-implementing [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization) yourself.
+* re-implementing [Spotify's OAuth flow](https://developer.spotify.com/documentation/web-api/concepts/authorization) yourself. Note that your Spotify client ID may have [limited access](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api).
 * visiting https://open.spotify.com/get_access_token in your browser while logged into your Spotify account (using `curl` doesn't work). **[Note this method no longer works](https://github.com/librespot-org/librespot/issues/1475)**.
 
 
