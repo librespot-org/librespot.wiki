@@ -30,6 +30,7 @@ Here is a full list of available "features" and a short description.
 | `sdl-backend`       | Audio playback using [SDL2](https://www.libsdl.org/) |
 | `gstreamer-backend` | Audio playback using [GStreamer](https://gstreamer.freedesktop.org/) |
 | `with-dns-sd`       | LAN discovery using Avahi or Bonjour daemon instead of responding on DNS-SD requests itself. Does not work on Windows. For more details see below. |
+| `with-avahi`       | Analog to `with-dns-sd`: Enables LAN discovery using Avahi dbus interface instead of the deprecated libdns-sd. Does not work on Windows.   |
 
 ## Dependencies
 
