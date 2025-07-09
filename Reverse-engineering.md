@@ -40,7 +40,7 @@ You can test your output by modifying [this script](https://github.com/misiektoj
 ```py
 secret = [..] # in the format above, pasted from the browser console
 secret32 = base64.b32encode(bytes(secret)).decode().rstrip("=")
-pyotp.TOTP(secret32, digits=6, interval=30).at(int(time.time()))
+pyotp.TOTP(secret32, digits=6, interval=30).at(int(time.time())) # use server_time if available, but can test without it
 ```
 
 If they change algorithm away from TOTP, then the above method won't work as-is, although its principles will still apply. You can get relevant starting strings to search for, by setting XHR breakpoints for any network requests that seem like they are grabbing an access token.
