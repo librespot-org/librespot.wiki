@@ -13,6 +13,7 @@
 **Development**
 - [**Environment**](Development)
 - [**Cross compiling**](Cross-compiling)
+- [**Reverse engineering**](Reverse-engineering)
 
 **Further Topics**
 - [**Librespot for kernel < 3.9**](Compile-librespot-for-kernel-prior-3.9)
