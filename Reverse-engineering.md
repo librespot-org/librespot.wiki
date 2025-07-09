@@ -44,3 +44,5 @@ pyotp.TOTP(secret32, digits=6, interval=30).at(1752066280)
 ```
 
 If they change algorithm away from TOTP, then the above method won't work as-is, although its principles will still apply. You can get relevant starting strings to search for, by setting XHR breakpoints for any network requests that seem like they are grabbing an access token.
+
+More discussion in #1475.
