@@ -17,6 +17,13 @@ However you can use cargo's feature flags to change these defaults like:
 cargo build --release --no-default-features --features alsa-backend
 ```
 
+Note that this will also disable the mdns discovery backend. To re-enable this "default feature," use the following instead:
+
+```
+cargo build --release --no-default-features --features "alsa-backend with-libmdns"
+```
+
+
 Here is a full list of available "features" and a short description.
 
 | Flag               | Feature                      |
