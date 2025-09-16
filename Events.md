@@ -128,7 +128,7 @@ Fired when the Track changes.
 
 #### Playing / Paused / Seeked / Position Correction
 
-Playing / Paused are fired when `librespot` is in the respectively state.
+Playing / Paused are fired when `librespot` is in the respective state.
 
 Seeked / Position Correction are fired when the position changes due to a seek or an internal `librespot` position correction. Track position can be assumed to be advancing at a normal rate otherwise.
 
