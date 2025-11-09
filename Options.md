@@ -47,7 +47,7 @@
 | Flag     |       | autoplay           | Autoplay similar songs when your music ends. | |
 | Flag     |       | disable-gapless    | Disables gapless playback by forcing the sink to close between tracks. | |
 | Flag     |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |
-| Option   | l     | local-file-dir     | Specify one or more directories to search for local files in | | 
+| Option   | l     | local-file-dir     | Specify one or more directories to search for local files in `*unreleased` | | 
 
 
 Option or Flags marked with `*unreleased` are as of yet not a part of a `librespot` release and exist only in builds of the development (`dev`) branch. To see the Options and Flags available for your version run `librespot -h`.    
