@@ -183,7 +183,7 @@ Note that just setting `--backend alsa` still uses `librespot` `softvol`. You al
 
 ## Local files
 
-Librespot has limited support for Spotify local files as of #1595. If local files are added to a playlist, 
+Librespot has limited support for Spotify local files as of [#1595](https://github.com/librespot-org/librespot/pull/1595). If local files are added to a playlist, 
 following [these instructions from Spotify](https://support.spotify.com/uk/article/local-files/), and a request
 is sent to Librespot from a connect device to play these tracks, it will attempt to load a file from the device
 it is running on to fulfil this request. It will search the paths specified to the binary using the `-l`/`--local-file-dir`
