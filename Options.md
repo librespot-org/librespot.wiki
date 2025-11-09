@@ -46,7 +46,8 @@
 | Option   |       | volume-range       | Range of the volume control (dB). Default for softvol: `60`. For the `alsa` mixer: what the control supports. | RANGE |
 | Flag     |       | autoplay           | Autoplay similar songs when your music ends. | |
 | Flag     |       | disable-gapless    | Disables gapless playback by forcing the sink to close between tracks. | |
-| Flag     |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |            |
+| Flag     |       | passthrough        | Pass a raw stream to the output. Only works with the pipe and subprocess backends.         |            | Option   | l     | local-file-dir     | Specify one or more directories to search for local files in | |
+
 
 Option or Flags marked with `*unreleased` are as of yet not a part of a `librespot` release and exist only in builds of the development (`dev`) branch. To see the Options and Flags available for your version run `librespot -h`.    
 
@@ -178,3 +179,24 @@ Note that just setting `--backend alsa` still uses `librespot` `softvol`. You al
 * Advanced users who know that they have a DAC without noise shaping have a third option: high-passed dithering, which is like triangular dithering except that it moves dithering noise up in frequency where it is less audible. Note: 99% of DACs are of delta-sigma design with noise shaping, so unless you have a multibit / R2R DAC, or otherwise know what you are doing, this is not for you.
 
 * Don't dither or shape noise on `S32`, `F32`, or `F64`. On `F32` and `F64` it's not supported anyway (there are no integer conversions and so no rounding errors) and on `S32` the noise level is so far down that it is simply inaudible even after volume normalisation and control.
+
+## Local files
+
+Librespot has limited support for Spotify local files as of #1595. If local files are added to a playlist, 
+following [these instructions from Spotify](https://support.spotify.com/uk/article/local-files/), and a request
+is sent to Librespot from a connect device to play these tracks, it will attempt to load a file from the device
+it is running on to fulfil this request. It will search the paths specified to the binary using the `-l`/`--local-file-dir`
+option values (which can be specified multiple times to add multiple directories). Directories will be searched
+recursively so files will be detected in subfolders of the provided directories as well.
+
+For librespot to match up an audio file with the corresponding Spotify file, it must have the same audio tags
+and metadata, so copying the same file across devices is recommended.
+
+This support currently has the following constraints, which may be lifted in the future:
+
+* Local audio files must be sampled at 44,100 Hz to be played, as Librespot does not currently support playback at
+  any other sample rate.
+* The dedicated 'Local Files' playlist cannot be used to play local files; they must be added to a regular playlist
+  to be played.
+* Librespot will not be able to play a file that has been added to a local file directory while it is running as the 
+  directories are only scanned once when the player is starting up.
