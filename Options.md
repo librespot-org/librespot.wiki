@@ -8,7 +8,7 @@
 | Flag     |       | disable-credential-cache | Disable caching of credentials. Not advisable with OAuth/token authentication. |             |
 | Flag     | q     | quiet                    | Only log warning and error messages.       |             |
 | Option   | n     | name                | Device name.                                     | NAME        |
-| Option   |       | device-type         | Displayed device type: `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), `audiodongle`, `gameconsole`, `castaudio`, `castvideo`, `automobile`, `smartwatch`, `chromebook`, `carthing`, `homething`. Defaults to `speaker`. | TYPE |
+| Option   |       | device-type         | Displayed device type: `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr` (Audio/Video Receiver), `stb` (Set-Top Box), `audiodongle`, `gameconsole`, `castaudio`, `castvideo`, `automobile`, `smartwatch`, `chromebook`, `carthing`. Defaults to `speaker`. | TYPE |
 | Option   | b     | bitrate             | Bitrate (kbps): `96`, `160`, `320`. Defaults to `160`.  | BITRATE     |
 | Option   |       | onevent             | The path to a script that gets run when one of librespot's events is triggered. | PROGRAM |
 | Flag     |       | emit-sink-events    | Run PROGRAM set by `--onevent` before sink is opened and after it is closed. | |
